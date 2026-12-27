@@ -10,14 +10,14 @@
     <meta name="keywords" content="สภานักเรียนโรงเรียนพระนารายณ์, สภานักเรียน, โรงเรียนพระนารายณ์, คณะกรรมการนักเรียน, PNR Student Council, การเลือกตั้งสภานักเรียน, โรงเรียนพระนารายณ์, ลพบุรี">
     <!-- ================================================== -->
 
-<meta name="google-site-verification" content="8syl9XZovQu8gz0h0fSiHrNcdXHCUfnFE4lhO7UQ6Ag"/>
+    <meta name="google-site-verification" content="8syl9XZovQu8gz0h0fSiHrNcdXHCUfnFE4lhO7UQ6Ag"/>
 
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
     <link href="https://fonts.googleapis.com/css2?family=Kanit:wght@300;400;500;600;700&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
     <style>
         :root {
-            /* --- Premium Navy Institutional Palette --- */
+            /* --- Premium Navy Institutional Palette (คงเดิม 100%) --- */
             --pn-blue: #0C2A4D;            /* Deep Navy (primary) */
             --pn-blue-deep: #071B34;       /* Deeper navy for header/footer */
             --pn-light-blue: #7E9BBD;      /* Faded / dusty blue accent */
@@ -39,17 +39,21 @@
             --radius-sm: 10px;
         }
 
+        /* ข้อ 8: พื้นหลังแบบมีลวดลายเรขาคณิต/การศึกษาโปร่งบาง คงโทนสีเดิม */
         body {
             font-family: 'Kanit', sans-serif;
-            background:
-                radial-gradient(1200px 500px at 50% -10%, rgba(126, 155, 189, 0.08), transparent 60%),
-                linear-gradient(180deg, #F7FAFD 0%, #FFFFFF 45%);
+            background-color: #F7FAFD;
+            background-image:
+                radial-gradient(1200px 500px at 50% -10%, rgba(126, 155, 189, 0.10), transparent 60%),
+                linear-gradient(180deg, rgba(247, 250, 253, 0.94) 0%, rgba(255, 255, 255, 0.96) 50%, rgba(244, 248, 253, 0.94) 100%),
+                url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='120' viewBox='0 0 120 120'%3E%3Cg fill='none' stroke='%230C2A4D' stroke-opacity='0.045' stroke-width='1'%3E%3Cpath d='M0 60 L60 0 L120 60 L60 120 Z'/%3E%3Ccircle cx='60' cy='60' r='18'/%3E%3Ccircle cx='0' cy='0' r='4' fill='%237E9BBD' fill-opacity='0.08'/%3E%3Ccircle cx='120' cy='0' r='4' fill='%237E9BBD' fill-opacity='0.08'/%3E%3Ccircle cx='0' cy='120' r='4' fill='%237E9BBD' fill-opacity='0.08'/%3E%3Ccircle cx='120' cy='120' r='4' fill='%237E9BBD' fill-opacity='0.08'/%3E%3Cpath d='M60 0 L60 18 M60 102 L60 120 M0 60 L18 60 M102 60 L120 60' stroke-opacity='0.05'/%3E%3C/g%3E%3C/svg%3E");
             background-attachment: fixed;
             color: var(--pn-ink);
             display: flex;
             flex-direction: column;
             min-height: 100vh;
             letter-spacing: 0.1px;
+            overflow-x: hidden;
         }
 
         /* Navbar & Logos */
@@ -62,8 +66,8 @@
             transform: translateY(-100%);
         }
 
-        .navbar-brand img { 
-            height: 52px; width: 52px; margin: 0 6px; 
+        .navbar-brand img {
+            height: 52px; width: 52px; margin: 0 6px;
             object-fit: contain; background: white; padding: 6px; border-radius: 50%;
             transition: height 0.3s ease;
             box-shadow: 0 3px 10px rgba(0,0,0,0.18);
@@ -75,35 +79,167 @@
         .navbar-brand .mobile-title { letter-spacing: 0.2px; }
         .navbar-brand .opacity-75 { opacity: 0.65 !important; letter-spacing: 0.6px; }
 
-        /* Social Box */
-        .nav-social-box { display: flex; gap: 8px; align-items: center; }
+        /* Social & Dynamic Nav Box */
+        .nav-social-box { display: flex; gap: 8px; align-items: center; flex-wrap: wrap; }
         .btn-social-mini {
             display: inline-flex; align-items: center; gap: 6px; padding: 7px 14px;
             border-radius: 50px; font-size: 0.85rem; font-weight: 500; color: white;
             text-decoration: none; transition: all 0.25s ease;
             background: rgba(255, 255, 255, 0.08); border: 1px solid rgba(255, 255, 255, 0.18);
+            cursor: pointer;
         }
         .btn-social-mini:hover { color: white; transform: translateY(-2px); box-shadow: 0 6px 16px rgba(0,0,0,0.25); }
         .btn-social-mini.fb-mini:hover { background: #1877F2; border-color: #1877F2; }
         .btn-social-mini.ig-mini:hover { background: linear-gradient(45deg, #f09433, #dc2743, #bc1888); border-color: #dc2743; }
+        .btn-social-mini.more-nav-btn {
+            background: rgba(173, 138, 85, 0.22);
+            border-color: rgba(255, 232, 179, 0.45);
+        }
+        .btn-social-mini.more-nav-btn:hover {
+            background: var(--pn-gold);
+            border-color: var(--pn-gold);
+        }
+        .nav-count-dot {
+            display: inline-flex; align-items: center; justify-content: center;
+            min-width: 18px; height: 18px; padding: 0 5px;
+            border-radius: 50px; background: rgba(255,255,255,0.92); color: var(--pn-blue);
+            font-size: 0.7rem; font-weight: 700; line-height: 1;
+        }
+
+        /* ข้อ 3: Branded Loading Overlay */
+        #brandedLoadingOverlay {
+            position: fixed;
+            inset: 0;
+            z-index: 99990;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            background:
+                radial-gradient(600px 400px at 50% 45%, rgba(126, 155, 189, 0.16), transparent 65%),
+                linear-gradient(180deg, #F7FAFD 0%, #EEF3F9 100%);
+            transition: opacity 0.45s ease, visibility 0.45s ease;
+        }
+        #brandedLoadingOverlay.fade-out {
+            opacity: 0;
+            visibility: hidden;
+            pointer-events: none;
+        }
+        .loader-orbit-wrap {
+            position: relative;
+            width: 148px;
+            height: 148px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-bottom: 18px;
+        }
+        .loader-glow-ring {
+            position: absolute;
+            inset: -8px;
+            border-radius: 50%;
+            background: conic-gradient(from 0deg, rgba(12,42,77,0), rgba(126,155,189,0.55), rgba(173,138,85,0.45), rgba(12,42,77,0));
+            filter: blur(8px);
+            animation: orbitSpin 2.6s linear infinite;
+            opacity: 0.85;
+        }
+        .loader-glow-ring.inner {
+            inset: 4px;
+            filter: blur(3px);
+            animation-direction: reverse;
+            animation-duration: 3.6s;
+            opacity: 0.55;
+        }
+        @keyframes orbitSpin {
+            100% { transform: rotate(360deg); }
+        }
+        .loader-progress-svg {
+            position: absolute;
+            inset: 0;
+            width: 148px;
+            height: 148px;
+            transform: rotate(-90deg);
+            z-index: 2;
+        }
+        .loader-track {
+            fill: none;
+            stroke: rgba(12, 42, 77, 0.10);
+            stroke-width: 6;
+        }
+        .loader-progress-bar {
+            fill: none;
+            stroke: url(#pnLoaderGrad);
+            stroke-width: 6;
+            stroke-linecap: round;
+            stroke-dasharray: 408.4;
+            stroke-dashoffset: 408.4;
+            transition: stroke-dashoffset 0.35s ease;
+        }
+        .loader-logo-core {
+            width: 102px;
+            height: 102px;
+            border-radius: 50%;
+            background: #ffffff;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            box-shadow: 0 10px 26px rgba(12, 42, 77, 0.14);
+            border: 1px solid var(--pn-line);
+            position: relative;
+            z-index: 3;
+            overflow: hidden;
+        }
+        .loader-logo-core img {
+            width: 78px;
+            height: 78px;
+            object-fit: contain;
+        }
+        .loader-logo-core i {
+            font-size: 2.4rem;
+            color: var(--pn-blue);
+        }
+        .loader-percent {
+            font-size: 1.35rem;
+            font-weight: 700;
+            color: var(--pn-blue);
+            letter-spacing: 0.5px;
+        }
+        .loader-status-text {
+            font-size: 0.9rem;
+            color: var(--pn-ink-soft);
+            margin-top: 4px;
+        }
+
+        /* Cache / Offline Status Banner (ข้อ 6) */
+        #cacheStatusBanner {
+            display: none;
+            background: #FFF8E6;
+            border-bottom: 1px solid #F0D699;
+            color: #6E510F;
+            font-size: 0.84rem;
+            padding: 8px 16px;
+            text-align: center;
+            z-index: 15;
+        }
+        #cacheStatusBanner.is-offline {
+            background: #FBECEB;
+            border-bottom-color: #EBC2BF;
+            color: #8E2D27;
+        }
 
         /* Banner */
-        .banner-container { 
-            margin-top: 28px; margin-bottom: 28px; border-radius: var(--radius-lg); 
-            overflow: hidden; box-shadow: var(--shadow-md); border: 1px solid var(--pn-line); 
+        .banner-container {
+            margin-top: 28px; margin-bottom: 28px; border-radius: var(--radius-lg);
+            overflow: hidden; box-shadow: var(--shadow-md); border: 1px solid var(--pn-line);
             position: relative;
         }
         .ratio-16-5 { width: 100%; aspect-ratio: 16 / 5; object-fit: cover; }
-        
-        .banner-link { 
-            cursor: pointer; display: block; position: relative; overflow: hidden; 
+
+        .banner-link {
+            cursor: pointer; display: block; position: relative; overflow: hidden;
         }
-        .banner-link img {
-            transition: transform 0.4s ease;
-        }
-        .banner-link:hover img {
-            transform: scale(1.02);
-        }
+        .banner-link img { transition: transform 0.4s ease; }
+        .banner-link:hover img { transform: scale(1.02); }
 
         .banner-cta-badge {
             position: absolute; top: 15px; right: 15px; background: rgba(12, 42, 77, 0.85); color: #fff;
@@ -120,9 +256,9 @@
             bottom: 10px; margin-bottom: 0; gap: 8px;
         }
         .banner-carousel-indicators [data-bs-target] {
-            width: 10px; height: 10px; border-radius: 50%; background-color: rgba(255, 255, 255, 0.7);
+            width: 10px; height: 10px; border-radius: 50%; background-color: rgba(255, 255, 255, 0.72);
             border: none; transition: all 0.3s cubic-bezier(0.25, 0.8, 0.25, 1); margin: 0;
-            box-shadow: 0 2px 4px rgba(0,0,0,0.2);
+            box-shadow: 0 2px 4px rgba(0,0,0,0.25);
         }
         .banner-carousel-indicators .active {
             background-color: var(--pn-blue); width: 30px; border-radius: 10px;
@@ -137,7 +273,7 @@
         .ann-date { font-size: 0.85rem; color: var(--pn-gold); font-weight: 500; margin-bottom: 8px; }
         .ann-title { font-size: 1.1rem; font-weight: 600; color: var(--pn-blue); line-height: 1.4; margin-bottom: 10px; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
         .ann-desc { font-size: 0.95rem; color: var(--pn-ink-soft); display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden; margin-bottom: 0; line-height: 1.6; }
-        
+
         .ann-pin-badge {
             position: absolute; top: 12px; right: 12px; background: var(--pn-blue); color: white;
             width: 32px; height: 32px; border-radius: 50%; display: flex; align-items: center; justify-content: center;
@@ -202,28 +338,57 @@
         .leader-badge.badge-advisor { background: var(--pn-blue-deep); color: white; border: 1px solid rgba(126,155,189,0.5); }
 
         .card-body { text-align: center; padding: 20px; }
-        
-        .card-title { 
+        .card-title {
             font-size: 1.05rem; font-weight: 600; margin-bottom: 5px; display: block; line-height: 1.4;
             width: 100%; overflow: hidden; color: var(--pn-ink);
         }
-
         .pos-badge { font-size: 0.85rem; color: var(--pn-ink-soft); font-weight: 500; }
         .card-body .badge {
             font-weight: 500; border: 1px solid var(--pn-line) !important; background: var(--pn-blue-soft) !important;
             color: var(--pn-ink) !important; padding: 6px 14px;
         }
 
-        /* Activities Zone */
+        /* Activities Zone (ข้อ 5: Pagination Dots & CTA Hint) */
         .activity-zone-title { font-size: 1.35rem; color: var(--pn-blue); font-weight: 600; margin: 35px 0 26px 0; display: flex; align-items: center; }
         .activity-zone-title i { color: var(--pn-gold) !important; }
         .activity-zone-title::after { content: ''; flex: 1; height: 1px; background: linear-gradient(to right, var(--pn-line), transparent); margin-left: 20px; }
-        .activity-wrapper { background: white; border-radius: var(--radius-md); overflow: hidden; box-shadow: var(--shadow-sm); border: 1px solid var(--pn-line); margin-bottom: 32px; cursor: pointer; transition: transform 0.35s ease, box-shadow 0.35s ease; }
+        .activity-wrapper { background: white; border-radius: var(--radius-md); overflow: hidden; box-shadow: var(--shadow-sm); border: 1px solid var(--pn-line); margin-bottom: 32px; cursor: pointer; transition: transform 0.35s ease, box-shadow 0.35s ease; position: relative; }
         .activity-wrapper:hover { transform: translateY(-4px); box-shadow: var(--shadow-md); }
         .activity-wrapper img { width: 100%; height: 100%; object-fit: cover; transition: transform 0.6s ease; }
         .activity-wrapper:hover img { transform: scale(1.03); }
-        .activity-footer-text { padding: 15px 20px; background: #ffffff; text-align: center; border-top: 1px solid var(--pn-line); }
+        .activity-carousel-wrap { position: relative; }
+        .activity-cta-hint {
+            position: absolute; top: 12px; right: 12px; z-index: 6;
+            display: inline-flex; align-items: center; gap: 5px;
+            background: rgba(12, 42, 77, 0.78); color: #fff;
+            padding: 4px 11px; border-radius: 50px; font-size: 0.76rem; font-weight: 400;
+            backdrop-filter: blur(4px); -webkit-backdrop-filter: blur(4px);
+            border: 1px solid rgba(255,255,255,0.28);
+            box-shadow: 0 3px 10px rgba(0,0,0,0.18);
+            pointer-events: none; transition: all 0.25s ease;
+        }
+        .activity-wrapper:hover .activity-cta-hint {
+            background: var(--pn-blue); transform: translateY(-1px);
+        }
+        .activity-carousel-indicators {
+            bottom: 10px; margin-bottom: 0; gap: 6px; z-index: 5;
+        }
+        .activity-carousel-indicators [data-bs-target] {
+            width: 8px; height: 8px; border-radius: 50%;
+            background-color: rgba(255, 255, 255, 0.68);
+            border: none; margin: 0; transition: all 0.25s ease;
+            box-shadow: 0 1px 4px rgba(0,0,0,0.3);
+        }
+        .activity-carousel-indicators .active {
+            background-color: var(--pn-blue); width: 24px; border-radius: 8px;
+            border: 1.5px solid rgba(255,255,255,0.92);
+        }
+        .activity-footer-text { padding: 14px 20px; background: #ffffff; text-align: center; border-top: 1px solid var(--pn-line); }
         .activity-title-inside { font-size: 0.95rem; font-weight: 500; color: var(--pn-ink); line-height: 1.5; text-align: center; word-break: break-word; overflow-wrap: break-word; line-break: loose; }
+        .activity-footer-hint {
+            margin-top: 4px; font-size: 0.78rem; color: var(--pn-light-blue);
+            display: inline-flex; align-items: center; gap: 5px;
+        }
 
         /* Tabs Custom */
         .nav-pills {
@@ -231,7 +396,7 @@
             padding: 6px; border-radius: 14px; border: 1px solid var(--pn-line);
         }
         .nav-pills .nav-item { flex: 1; }
-        .nav-pills .nav-link { 
+        .nav-pills .nav-link {
             width: 100%; color: var(--pn-ink-soft); font-weight: 500; border: none; background: transparent;
             border-radius: 10px; transition: 0.25s ease; font-size: 0.88rem; padding: 10px 8px;
             white-space: nowrap; text-align: center;
@@ -240,6 +405,103 @@
         .nav-pills .nav-link.active { background: var(--pn-blue); color: white; box-shadow: var(--shadow-sm); }
         .dept-title { font-size: 1.4rem; color: var(--pn-blue); font-weight: 600; margin: 52px 0 25px 0; display: flex; align-items: center; }
         .dept-title::after { content: ''; flex: 1; height: 1px; background: var(--pn-line); margin-left: 20px; }
+
+        /* ข้อ 7: Dynamic Navigation Offcanvas & Multi-level Tree */
+        .pn-offcanvas {
+            border-left: 1px solid var(--pn-line);
+            width: 390px !important;
+            max-width: 92vw;
+        }
+        .pn-offcanvas .offcanvas-header {
+            background: linear-gradient(120deg, var(--pn-blue-deep), var(--pn-blue));
+            color: #fff;
+            padding: 18px 22px;
+        }
+        .nav-tree-item {
+            border: 1px solid var(--pn-line);
+            border-radius: var(--radius-sm);
+            background: #fff;
+            margin-bottom: 10px;
+            overflow: hidden;
+            box-shadow: var(--shadow-xs);
+        }
+        .nav-tree-header {
+            width: 100%;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 10px;
+            padding: 12px 14px;
+            border: none;
+            background: #fff;
+            text-align: left;
+            color: var(--pn-ink);
+            font-weight: 500;
+            font-size: 0.94rem;
+            cursor: pointer;
+            transition: background 0.2s ease;
+        }
+        .nav-tree-header:hover { background: var(--pn-blue-soft); }
+        .nav-tree-header .chevron-icon {
+            color: var(--pn-light-blue);
+            font-size: 0.8rem;
+            transition: transform 0.25s ease;
+            flex-shrink: 0;
+        }
+        .nav-tree-header.expanded .chevron-icon { transform: rotate(180deg); color: var(--pn-blue); }
+        .nav-tree-body {
+            display: none;
+            padding: 0 14px 14px 14px;
+            border-top: 1px solid #F0F4F9;
+            background: #FBFDFE;
+        }
+        .nav-tree-body.open { display: block; }
+        .nav-tree-desc {
+            font-size: 0.88rem;
+            color: var(--pn-ink-soft);
+            white-space: pre-line;
+            margin-top: 10px;
+            line-height: 1.65;
+        }
+        .nav-tree-updated {
+            font-size: 0.74rem;
+            color: var(--pn-light-blue);
+            margin-top: 8px;
+        }
+        .nav-tree-actions {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+            margin-top: 10px;
+        }
+        .nav-tree-children {
+            margin-top: 10px;
+            padding-left: 12px;
+            border-left: 2px solid var(--pn-line);
+        }
+        .nav-tree-children .nav-tree-item {
+            margin-bottom: 8px;
+            box-shadow: none;
+        }
+
+        /* Security Warning Modals */
+        .security-warning-icon {
+            width: 58px; height: 58px; border-radius: 50%;
+            display: flex; align-items: center; justify-content: center;
+            margin: 0 auto 14px auto; font-size: 1.5rem;
+        }
+        .security-warning-icon.link-warn { background: #FFF4DC; color: #8A6416; }
+        .security-warning-icon.file-warn { background: #E9F2FC; color: var(--pn-blue); }
+        .domain-highlight-box {
+            background: var(--pn-blue-soft);
+            border: 1px solid var(--pn-line);
+            border-radius: var(--radius-sm);
+            padding: 10px 14px;
+            word-break: break-all;
+            font-size: 0.88rem;
+            text-align: left;
+            margin: 12px 0;
+        }
 
         /* No Data Box */
         .no-data-box {
@@ -277,8 +539,10 @@
         .activity-detail-paragraph { font-size: 1rem; line-height: 1.85; color: var(--pn-ink-soft); white-space: pre-line; word-break: break-word; overflow-wrap: break-word; line-break: loose; text-align: left; }
         .modal-title { letter-spacing: 0.2px; }
         #profileModal .text-primary, #activityDetailModal .text-primary { color: var(--pn-blue) !important; }
-
         .modal-edu-status-container { word-break: break-word; overflow-wrap: break-word; line-break: loose; }
+
+        .btn-pn { background: var(--pn-blue); color: #fff; border: none; border-radius: var(--radius-sm); font-weight: 500; }
+        .btn-pn:hover { background: var(--pn-blue-deep); color: #fff; }
 
         /* Scroll-to-Top Button */
         .scroll-top-btn {
@@ -363,7 +627,6 @@
         .maintenance-logos img { height: 82px; width: auto; object-fit: contain; background: white; padding: 8px; border-radius: 50%; box-shadow: var(--shadow-sm); border: 1px solid var(--pn-line); }
         .maintenance-gear-icon { font-size: 3.4rem; color: var(--pn-blue); text-shadow: 0 4px 12px rgba(12, 42, 77, 0.15); animation: spinGears 6s linear infinite; margin-bottom: 25px; }
         @keyframes spinGears { 100% { transform: rotate(360deg); } }
-        
         .maintenance-card h3 { font-size: 1.75rem; font-weight: 600; letter-spacing: 0.3px; color: var(--pn-blue); }
         .text-maintenance-desktop { font-size: 1.03rem; line-height: 1.75; color: var(--pn-ink-soft); font-weight: 400; }
         .text-maintenance-mobile { font-size: 4.2vw; line-height: 1.6; color: var(--pn-ink-soft); font-weight: 400; display: block; width: 100%; text-align: center; }
@@ -376,20 +639,20 @@
         .skeleton-text-2 { width: 45%; height: 14px; background: var(--pn-blue-soft); margin: 0 auto 15px auto; border-radius: 4px; position: relative; overflow: hidden; }
         .skeleton-text-3 { width: 30%; height: 22px; background: var(--pn-blue-soft); margin: 0 auto 20px auto; border-radius: 20px; position: relative; overflow: hidden; }
         .skeleton-banner { width: 100%; aspect-ratio: 16 / 5; background: var(--pn-blue-soft); border-radius: var(--radius-lg); position: relative; overflow: hidden; margin-top: 24px; margin-bottom: 24px; }
-        
+
         .shimmer::after {
             content: ""; position: absolute; top: 0; left: 0; width: 100%; height: 100%;
-            background: linear-gradient(90deg, transparent, rgba(255,255,255,0.5), transparent);
+            background: linear-gradient(90deg, transparent, rgba(255,255,255,0.55), transparent);
             animation: loadingShimmer 1.5s infinite;
         }
         @keyframes loadingShimmer { 0% { transform: translateX(-100%); } 100% { transform: translateX(100%); } }
 
         /* Media Queries */
-        @media (max-width: 991.98px) { 
-            .welcome-message-body { font-size: 0.92rem; line-height: 1.6; } 
+        @media (max-width: 991.98px) {
+            .welcome-message-body { font-size: 0.92rem; line-height: 1.6; }
             .nav-pills .nav-link { font-size: 0.8rem; padding: 10px 4px; }
         }
-        
+
         @media (max-width: 767.98px) {
             .welcome-message-body { font-size: 0.76rem; line-height: 1.5; }
             .welcome-popup-modal .modal-content { padding: 35px 15px; }
@@ -397,16 +660,16 @@
             .navbar-container-custom { flex-direction: column !important; align-items: center !important; gap: 10px; }
             .navbar-brand { justify-content: center; text-align: center; }
             .nav-social-box { width: 100%; justify-content: center; margin-top: 2px; }
-            .btn-social-mini { font-size: 0.8rem; padding: 5px 10px; }
+            .btn-social-mini { font-size: 0.78rem; padding: 5px 10px; }
             .navbar-brand img { height: 42px; width: 42px; margin: 0 4px; }
             .navbar-brand .mobile-title { font-size: 1.05rem !important; line-height: 1.4; }
-            
+
             .filter-bar { padding: 16px; border-radius: var(--radius-md); margin-top: 10px; }
             .filter-bar::before { left: 16px; right: 16px; }
             .nav-pills { width: 100%; display: flex; flex-direction: column; gap: 6px; background: var(--pn-blue-soft); }
             .nav-pills .nav-item { width: 100%; }
             .nav-pills .nav-link { font-size: 0.85rem; padding: 10px 12px; white-space: normal; }
-            
+
             .card-body { padding: 12px 6px; }
             .card-title { font-size: 0.88rem; }
             .pos-badge { font-size: 0.75rem; }
@@ -418,18 +681,49 @@
             .text-maintenance-mobile { font-size: 3.8vw; }
             .no-data-text-responsive { font-size: 3.1vw; }
             .footer-address { font-size: 0.72rem; }
-            
+
             .banner-cta-badge { font-size: 0.75rem; padding: 4px 10px; top: 10px; right: 10px; }
+            .activity-cta-hint { font-size: 0.7rem; padding: 3px 9px; top: 8px; right: 8px; }
+            .loader-orbit-wrap { width: 128px; height: 128px; }
+            .loader-progress-svg { width: 128px; height: 128px; }
+            .loader-logo-core { width: 88px; height: 88px; }
+            .loader-logo-core img { width: 66px; height: 66px; }
         }
     </style>
 </head>
 <body>
 
+<!-- ข้อ 3: Branded Loading Overlay พร้อมโลโก้กลางจอ วงแหวนความคืบหน้า และแสงซ้อน -->
+<div id="brandedLoadingOverlay" role="status" aria-live="polite">
+    <div class="loader-orbit-wrap">
+        <div class="loader-glow-ring"></div>
+        <div class="loader-glow-ring inner"></div>
+        <svg class="loader-progress-svg" viewBox="0 0 148 148">
+            <defs>
+                <linearGradient id="pnLoaderGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+                    <stop offset="0%" stop-color="#0C2A4D"/>
+                    <stop offset="65%" stop-color="#7E9BBD"/>
+                    <stop offset="100%" stop-color="#AD8A55"/>
+                </linearGradient>
+            </defs>
+            <circle class="loader-track" cx="74" cy="74" r="65"></circle>
+            <circle class="loader-progress-bar" id="loaderProgressBar" cx="74" cy="74" r="65"></circle>
+        </svg>
+        <div class="loader-logo-core" id="loaderLogoCore">
+            <img id="loaderLogoImg" src="" alt="โลโก้สภานักเรียน" style="display:none;">
+            <i id="loaderLogoFallback" class="fa-solid fa-graduation-cap"></i>
+        </div>
+    </div>
+    <div class="loader-percent" id="loaderPercentText">0%</div>
+    <div class="loader-status-text" id="loaderStatusText">กำลังเตรียมข้อมูลเว็บไซต์...</div>
+</div>
+
+<!-- หน้าจอปิดปรับปรุงระบบ -->
 <div id="maintenanceScreen" style="display:none;">
     <div class="maintenance-card">
         <div class="maintenance-logos">
-            <img src="" id="maintenanceSchoolLogo" style="display:none;">
-            <img src="" id="maintenanceScLogo" style="display:none;">
+            <img src="" id="maintenanceSchoolLogo" style="display:none;" alt="โลโก้โรงเรียน">
+            <img src="" id="maintenanceScLogo" style="display:none;" alt="โลโก้สภานักเรียน">
         </div>
         <div class="maintenance-gear-icon"><i class="fa-solid fa-gears"></i></div>
         <span class="status-badge-maintenance"><i class="fa-solid fa-circle-dot me-1"></i> System Maintenance</span>
@@ -452,8 +746,8 @@
 <nav class="navbar navbar-dark bg-pn sticky-top shadow py-2">
     <div class="container d-flex justify-content-between align-items-center navbar-container-custom">
         <a class="navbar-brand d-flex align-items-center" href="#">
-            <img src="" id="schoolLogo" style="display:none">
-            <img src="" id="scLogo" style="display:none">
+            <img src="" id="schoolLogo" style="display:none" alt="โลโก้โรงเรียนพระนารายณ์">
+            <img src="" id="scLogo" style="display:none" alt="โลโก้สภานักเรียนโรงเรียนพระนารายณ์">
             <div class="ms-2 ms-md-3 text-start">
                 <div class="fw-bold mb-0 mobile-title fs-4">
                     <span class="d-block d-md-inline">คณะกรรมการสภานักเรียน</span><span class="d-block d-md-inline">โรงเรียนพระนารายณ์</span>
@@ -462,35 +756,30 @@
             </div>
         </a>
         <div class="nav-social-box">
-            <a href="#" id="scFacebookLink" target="_blank" class="btn-social-mini fb-mini">
+            <!-- ข้อ 7: ปุ่มเปิดเมนูหัวข้อ/ข้อมูลเพิ่มเติม (แสดงเมื่อมีข้อมูลที่เผยแพร่) -->
+            <button type="button" id="openNavItemsBtn" class="btn-social-mini more-nav-btn" style="display:none;" data-bs-toggle="offcanvas" data-bs-target="#navItemsOffcanvas" aria-controls="navItemsOffcanvas">
+                <i class="fa-solid fa-bars-staggered"></i><span>ข้อมูลเพิ่มเติม</span>
+                <span class="nav-count-dot" id="navItemsCountDot">0</span>
+            </button>
+            <a href="#" id="scFacebookLink" target="_blank" rel="noopener noreferrer" class="btn-social-mini fb-mini" onclick="return interceptExternalLinkEvent(event, this.href)">
                 <i class="fa-brands fa-facebook-f"></i><span>Facebook</span>
             </a>
-            <a href="#" id="scInstagramLink" target="_blank" class="btn-social-mini ig-mini">
+            <a href="#" id="scInstagramLink" target="_blank" rel="noopener noreferrer" class="btn-social-mini ig-mini" onclick="return interceptExternalLinkEvent(event, this.href)">
                 <i class="fa-brands fa-instagram"></i><span>Instagram</span>
             </a>
         </div>
     </div>
 </nav>
 
+<!-- แถบแจ้งสถานะ Cache / Offline (ข้อ 6) -->
+<div id="cacheStatusBanner">
+    <i class="fa-solid fa-circle-info me-1"></i><span id="cacheStatusText"></span>
+</div>
+
 <!-- โครงร่างโครงสร้างหน้าเว็บชั่วคราวระหว่างรอข้อมูลโหลด (Skeleton Loader) -->
-<div id="loadingSkeletonContainer" class="container">
+<div id="loadingSkeletonContainer" class="container" style="display:none;">
     <div class="skeleton-banner shimmer"></div>
-    <div class="row row-cols-2 row-cols-md-3 row-cols-lg-4 g-3 g-md-4 mt-4">
-        <script>
-            for(let i=0; i<8; i++){
-                document.write(`
-                    <div class="col">
-                        <div class="skeleton-card">
-                            <div class="skeleton-photo shimmer"></div>
-                            <div class="skeleton-text-1 shimmer"></div>
-                            <div class="skeleton-text-2 shimmer"></div>
-                            <div class="skeleton-text-3 shimmer"></div>
-                        </div>
-                    </div>
-                `);
-            }
-        </script>
-    </div>
+    <div class="row row-cols-2 row-cols-md-3 row-cols-lg-4 g-3 g-md-4 mt-4" id="skeletonCardsRow"></div>
 </div>
 
 <!-- หน้าจอแจ้งเตือนข้อผิดพลาดเวลาโหลดข้อมูลไม่สำเร็จ -->
@@ -498,8 +787,8 @@
     <div class="no-data-box mx-auto" style="border-color: #f8d7da; background: #fff5f5;">
         <div class="no-data-icon-wrapper mb-3 text-danger" style="background: #f8d7da;"><i class="fa-solid fa-triangle-exclamation"></i></div>
         <h4 class="text-danger fw-bold">เกิดข้อผิดพลาดในการโหลดข้อมูล</h4>
-        <p class="text-muted">ไม่สามารถดึงข้อมูลสำหรับปีการศึกษานี้ได้ หรือขาดการเชื่อมต่ออินเทอร์เน็ต</p>
-        <button class="btn btn-pn mt-3" onclick="loadWebsiteData(currentYear || 'latest')"><i class="fa-solid fa-rotate-right me-2"></i>ลองใหม่อีกครั้ง</button>
+        <p class="text-muted" id="fetchErrorDetailText">ไม่สามารถดึงข้อมูลสำหรับปีการศึกษานี้ได้ หรือขาดการเชื่อมต่ออินเทอร์เน็ต</p>
+        <button class="btn btn-pn mt-3 px-4 py-2" onclick="loadWebsiteData(currentYear || 'latest', true)"><i class="fa-solid fa-rotate-right me-2"></i>ลองใหม่อีกครั้ง</button>
     </div>
 </div>
 
@@ -566,7 +855,7 @@
             <div class="tab-pane fade" id="pills-election">
                 <div class="row row-cols-2 row-cols-md-3 row-cols-lg-4 g-3 g-md-4" id="electionGrid"></div>
             </div>
-            
+
             <!-- แท็บที่ 3: ฝ่ายปฏิบัติงาน -->
             <div class="tab-pane fade" id="pills-operation">
                 <div id="operationContainer"></div>
@@ -600,6 +889,81 @@
     <i class="fa-solid fa-arrow-up"></i>
 </button>
 
+<!-- ข้อ 7: Offcanvas เมนูหัวข้อ/ข้อมูลเพิ่มเติมแบบหลายระดับ -->
+<div class="offcanvas offcanvas-end pn-offcanvas" tabindex="-1" id="navItemsOffcanvas" aria-labelledby="navItemsOffcanvasLabel">
+    <div class="offcanvas-header">
+        <h5 class="offcanvas-title fw-bold mb-0" id="navItemsOffcanvasLabel">
+            <i class="fa-solid fa-bars-staggered me-2"></i>ข้อมูลเพิ่มเติม
+        </h5>
+        <button type="button" class="btn-close btn-close-white" data-bs-dismiss="offcanvas" aria-label="Close"></button>
+    </div>
+    <div class="offcanvas-body">
+        <div id="navItemsTreeContainer">
+            <div class="text-center text-muted py-4 small">ยังไม่มีข้อมูลเพิ่มเติม</div>
+        </div>
+    </div>
+</div>
+
+<!-- ข้อ 7.5.2: หน้าต่างแจ้งเตือนก่อนออกจากเว็บไซต์ไปยังลิงก์ภายนอก -->
+<div class="modal fade" id="externalLinkWarningModal" tabindex="-1" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered">
+        <div class="modal-content text-center">
+            <div class="modal-header border-0">
+                <h5 class="modal-title fw-bold"><i class="fa-solid fa-shield-halved me-2"></i>แจ้งเตือนการเปิดลิงก์ภายนอก</h5>
+                <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal"></button>
+            </div>
+            <div class="modal-body p-4">
+                <div class="security-warning-icon link-warn"><i class="fa-solid fa-arrow-up-right-from-square"></i></div>
+                <p class="mb-2" style="color: var(--pn-ink); font-size: 0.95rem; line-height: 1.65;">
+                    คุณกำลังจะออกจากเว็บไซต์ทำเนียบคณะกรรมการสภานักเรียน โรงเรียนพระนารายณ์ ไปยังเว็บไซต์ภายนอก ซึ่งไม่ได้อยู่ภายใต้การดูแลของเรา โปรดตรวจสอบความน่าเชื่อถือของเว็บไซต์ก่อนดำเนินการต่อ
+                </p>
+                <div class="domain-highlight-box">
+                    <div class="small text-muted mb-1">โดเมนปลายทาง:</div>
+                    <div class="fw-bold" style="color: var(--pn-blue);" id="extWarnDomain">—</div>
+                    <div class="small text-muted mt-1" id="extWarnUrl">—</div>
+                </div>
+            </div>
+            <div class="modal-footer justify-content-center gap-2 border-0 pt-0 pb-4">
+                <button type="button" class="btn btn-outline-secondary px-4" data-bs-dismiss="modal">ยกเลิก</button>
+                <button type="button" class="btn btn-pn px-4" id="extWarnContinueBtn">
+                    <i class="fa-solid fa-arrow-up-right-from-square me-1"></i>ดำเนินการต่อ
+                </button>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- ข้อ 7.5.4: หน้าต่างแจ้งเตือนก่อนดาวน์โหลดไฟล์แนบ -->
+<div class="modal fade" id="fileDownloadWarningModal" tabindex="-1" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered">
+        <div class="modal-content text-center">
+            <div class="modal-header border-0">
+                <h5 class="modal-title fw-bold"><i class="fa-solid fa-file-shield me-2"></i>แจ้งเตือนก่อนดาวน์โหลดไฟล์</h5>
+                <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal"></button>
+            </div>
+            <div class="modal-body p-4">
+                <div class="security-warning-icon file-warn"><i class="fa-solid fa-download"></i></div>
+                <p class="mb-2" style="color: var(--pn-ink); font-size: 0.95rem; line-height: 1.65;">
+                    คุณกำลังจะดาวน์โหลดไฟล์จากเว็บไซต์ โปรดตรวจสอบชื่อไฟล์ ประเภทไฟล์ และแหล่งที่มาก่อนเปิดใช้งาน เว็บไซต์ไม่สามารถรับประกันความปลอดภัยของไฟล์จากทุกแหล่งได้
+                </p>
+                <div class="domain-highlight-box">
+                    <div class="mb-1"><strong>ชื่อไฟล์:</strong> <span id="fileWarnName">—</span></div>
+                    <div class="mb-1"><strong>ประเภทไฟล์:</strong> <span id="fileWarnType">—</span></div>
+                    <div class="mb-1"><strong>ขนาดไฟล์:</strong> <span id="fileWarnSize">—</span></div>
+                    <div><strong>สถานะความปลอดภัย:</strong> <span id="fileWarnSecurityBadge" class="badge bg-warning text-dark">ยังไม่ได้สแกนไวรัส</span></div>
+                </div>
+            </div>
+            <div class="modal-footer justify-content-center gap-2 border-0 pt-0 pb-4">
+                <button type="button" class="btn btn-outline-secondary px-4" data-bs-dismiss="modal">ยกเลิก</button>
+                <button type="button" class="btn btn-pn px-4" id="fileWarnDownloadBtn">
+                    <i class="fa-solid fa-download me-1"></i>ดาวน์โหลด
+                </button>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Welcome Popup -->
 <div class="modal fade welcome-popup-modal" id="welcomePopupModal" tabindex="-1" data-bs-backdrop="static" data-bs-keyboard="false" aria-hidden="true">
     <div class="modal-dialog modal-dialog-centered">
         <div class="modal-content text-center">
@@ -611,13 +975,13 @@
             </div>
             <h4 class="welcome-headline">ยินดีต้อนรับเข้าสู่ระบบ</h4>
             <div class="welcome-sub-badge">สภานักเรียนโรงเรียนพระนารายณ์</div>
-            
+
             <p class="welcome-message-body mb-4">
                 <span class="welcome-line">ระบบสืบค้นทำเนียบคณะกรรมการสภานักเรียน คณะครูที่ปรึกษา</span>
                 <br>
                 <span class="welcome-line">และการประมวลผลภาพกิจกรรมผลงาน</span>
             </p>
-            
+
             <button type="button" class="btn btn-welcome-action" data-bs-dismiss="modal">
                 เริ่มต้นใช้งาน
             </button>
@@ -636,11 +1000,11 @@
             <div class="modal-body p-4">
                 <h4 id="modalAnnTitle" class="fw-bold mb-2" style="color: var(--pn-blue); line-height: 1.4;">หัวข้อประกาศ</h4>
                 <div id="modalAnnDate" class="small fw-bold mb-3" style="color:var(--pn-gold);"></div>
-                <img id="modalAnnImage" src="" alt="ภาพประกาศ" class="shadow-sm" style="width: 100%; border-radius: var(--radius-sm); margin-bottom: 20px; display: none;">
+                <img id="modalAnnImage" src="" alt="ภาพประกาศ" class="shadow-sm" style="width: 100%; border-radius: var(--radius-sm); margin-bottom: 20px; display: none;" loading="lazy" decoding="async">
                 <div id="modalAnnDetails" class="activity-detail-paragraph">รายละเอียดประกาศ...</div>
-                
+
                 <div id="modalAnnLinkWrap" class="mt-4" style="display:none;">
-                    <a href="#" id="modalAnnLinkBtn" target="_blank" class="btn btn-outline-primary w-100 fw-bold" style="border-radius: var(--radius-sm); padding: 10px;">
+                    <a href="#" id="modalAnnLinkBtn" target="_blank" rel="noopener noreferrer" onclick="return interceptExternalLinkEvent(event, this.href)" class="btn btn-outline-primary w-100 fw-bold" style="border-radius: var(--radius-sm); padding: 10px;">
                         <i class="fa-solid fa-arrow-up-right-from-square me-2"></i>เปิดลิงก์ที่เกี่ยวข้อง
                     </a>
                 </div>
@@ -650,13 +1014,14 @@
 </div>
 
 <div class="modal fade" id="activityDetailModal" tabindex="-1">
-    <div class="modal-dialog modal-lg modal-dialog-centered">
+    <div class="modal-dialog modal-lg modal-dialog-centered modal-dialog-scrollable">
         <div class="modal-content">
             <div class="modal-header border-0">
                 <h5 class="modal-title fw-bold" id="modalActivityTitle">ชื่อกิจกรรม</h5>
                 <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal"></button>
             </div>
             <div class="modal-body p-4">
+                <div id="modalActivityCarouselWrap" class="mb-3" style="display:none;"></div>
                 <div id="modalActivityBody" class="activity-detail-paragraph">รายละเอียดผลงานกิจกรรม...</div>
             </div>
         </div>
@@ -677,129 +1042,508 @@
 
 <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
 <script>
+    /* =========================================================================
+     *  State & Config (คง GAS_API_URL เดิมจาก Index 2)
+     * ========================================================================= */
+    const GAS_API_URL = 'https://script.google.com/macros/s/AKfycbxNj3EnT09hg_Jc24AvaX7V7dPY0ca6s6FxXP2ZKP_TwkFeoVLwPOnIJUgAkbvuItqN/exec?type=api';
+
+    // คีย์ Cache สาธารณะ (จัดเก็บเฉพาะข้อมูลเปิดเผย ห้ามเก็บ Token หรือข้อมูลแอดมิน)
+    const CACHE_KEY_PREFIX = 'pnr_sc_public_cache_v3_';
+    const CACHE_TTL_MS = 24 * 60 * 60 * 1000; // หมดอายุอัตโนมัติใน 24 ชั่วโมง
+    const MAX_CACHED_YEARS = 4; // จำกัดจำนวนปีที่เก็บเพื่อไม่ให้เปลืองพื้นที่เครื่อง
+    const LOADER_RING_CIRCUMFERENCE = 408.4;
+
     let rawMembers = [];
     let rawActivities = [];
-    let rawAdvisors = []; 
+    let rawAdvisors = [];
     let rawAnnouncements = [];
+    let rawNavItems = [];
+    let sortedActivitiesForModal = [];
     let currentYear = "";
-    
+
     let currentFilteredMembers = [];
     let currentFilteredAdvisors = [];
-    
-    // ตัวแปรสำหรับระบบการโหลดและ Search
+
     let searchTimeout = null;
     let fetchAbortController = null;
     let isFirstLoad = true;
+    let pendingExternalUrl = null;
+    let pendingDownloadUrl = null;
 
-// วาง URL ที่ได้จากการ Deploy Web App ของ Google Apps Script ที่นี่
-const GAS_API_URL = 'https://script.google.com/macros/s/AKfycbxNj3EnT09hg_Jc24AvaX7V7dPY0ca6s6FxXP2ZKP_TwkFeoVLwPOnIJUgAkbvuItqN/exec?type=api';
-
-window.onload = () => {
-    // กำหนดโหลดปีล่าสุดโดยอัตโนมัติเมื่อเปิดใช้งานครั้งแรก (ผ่านพารามิเตอร์ latest)
-    loadWebsiteData('latest');
-};
-
-function loadWebsiteData(yearToLoad) {
-    // ป้องกันการยิง Request ซ้อนทับกันเมื่อเปลี่ยนปีการศึกษาอย่างรวดเร็ว
-    if (fetchAbortController) {
-        fetchAbortController.abort();
+    /* =========================================================================
+     *  XSS & URL Safety Helpers
+     * ========================================================================= */
+    function escapeHtml(str) {
+        return String(str === null || str === undefined ? '' : str)
+            .replace(/[&<>"']/g, m => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[m]));
     }
-    fetchAbortController = new AbortController();
-    const signal = fetchAbortController.signal;
 
-    // แสดง Skeleton Loader และซ่อนส่วนอื่นๆ
-    document.getElementById('loadingSkeletonContainer').style.display = 'block';
-    document.getElementById('mainWebsiteContent').style.display = 'none';
-    document.getElementById('fetchErrorContainer').style.display = 'none';
-    document.getElementById('maintenanceScreen').style.display = 'none';
+    function isSafeNavigationUrl(url) {
+        if (!url) return false;
+        const clean = String(url).trim();
+        if (clean === '' || clean === '#') return false;
+        if (/^(javascript:|data:|vbscript:|file:|blob:)/i.test(clean)) return false;
+        return /^https?:\/\//i.test(clean) || /^(\/[^\/]|#)/.test(clean);
+    }
 
-    // ส่งคำขอแบบระบุปีการศึกษาไปยัง Code.gs
-    fetch(`${GAS_API_URL}&year=${yearToLoad}`, { signal })
-        .then(response => response.json())
-        .then(data => {
-            const urlParams = new URLSearchParams(window.location.search);
-            const isAdminView = urlParams.get('view') === 'admin';
+    function isExternalUrl(url) {
+        if (!url) return false;
+        const clean = String(url).trim();
+        if (/^(\/[^\/]|#)/.test(clean)) return false;
+        if (!/^https?:\/\//i.test(clean)) return false;
+        try {
+            const target = new URL(clean);
+            return target.hostname.toLowerCase() !== window.location.hostname.toLowerCase();
+        } catch (err) {
+            return true;
+        }
+    }
 
-            // ตรวจสอบสถานะการปิดปรับปรุงระบบ
-            if (data.isClosed && !isAdminView) {
-                document.getElementById('loadingSkeletonContainer').style.display = 'none';
-                document.getElementById('maintenanceScreen').style.display = 'flex';
-                setupLogos(data.schoolLogo, data.councilLogo);
-                return; 
+    function extractDomainClient(url) {
+        try {
+            return new URL(url).hostname.toLowerCase();
+        } catch (err) {
+            const m = String(url || '').match(/^https?:\/\/([^\/:?#]+)/i);
+            return m && m[1] ? m[1].toLowerCase() : String(url || '');
+        }
+    }
+
+    function safeImageUrl(url, fallback) {
+        const clean = String(url || '').trim();
+        if (/^https?:\/\//i.test(clean)) return clean;
+        return fallback || '';
+    }
+
+    // 7.5.2 External Link Warning Modal
+    function interceptExternalLinkEvent(event, rawUrl) {
+        const url = String(rawUrl || '').trim();
+        if (!isSafeNavigationUrl(url)) {
+            if (event) event.preventDefault();
+            return false;
+        }
+        if (isExternalUrl(url)) {
+            if (event) event.preventDefault();
+            openExternalLinkWarning(url);
+            return false;
+        }
+        return true;
+    }
+
+    function openExternalLinkWarning(url) {
+        const clean = String(url || '').trim();
+        if (!isSafeNavigationUrl(clean)) return;
+        pendingExternalUrl = clean;
+        document.getElementById('extWarnDomain').textContent = extractDomainClient(clean);
+        document.getElementById('extWarnUrl').textContent = clean;
+        new bootstrap.Modal(document.getElementById('externalLinkWarningModal')).show();
+    }
+
+    document.getElementById('extWarnContinueBtn').addEventListener('click', () => {
+        const url = pendingExternalUrl;
+        pendingExternalUrl = null;
+        const modalEl = document.getElementById('externalLinkWarningModal');
+        const modalInst = bootstrap.Modal.getInstance(modalEl);
+        if (modalInst) modalInst.hide();
+        if (url && isSafeNavigationUrl(url)) {
+            window.open(url, '_blank', 'noopener,noreferrer');
+        }
+    });
+
+    // 7.5.4 File Download Warning Modal
+    function openFileDownloadWarning(navItemId) {
+        const item = rawNavItems.find(n => String(n.ID) === String(navItemId));
+        if (!item || !item.FileURL || !isSafeNavigationUrl(item.FileURL)) return;
+
+        pendingDownloadUrl = item.FileURL;
+        document.getElementById('fileWarnName').textContent = item.FileName || 'ไฟล์เอกสารแนบ';
+        document.getElementById('fileWarnType').textContent = item.FileMimeType || 'ไม่ระบุประเภท';
+        document.getElementById('fileWarnSize').textContent = formatFileSize(item.FileSize);
+
+        const badge = document.getElementById('fileWarnSecurityBadge');
+        const secStatus = String(item.FileSecurityStatus || 'Unscanned').toLowerCase();
+        if (secStatus === 'unscanned') {
+            badge.className = 'badge bg-warning text-dark';
+            badge.textContent = 'ยังไม่ได้สแกนไวรัส';
+        } else if (secStatus === 'blocked') {
+            badge.className = 'badge bg-danger';
+            badge.textContent = 'ถูกระงับเพื่อความปลอดภัย';
+            document.getElementById('fileWarnDownloadBtn').disabled = true;
+        } else {
+            badge.className = 'badge bg-secondary';
+            badge.textContent = item.FileSecurityStatus || 'ไม่ทราบสถานะ';
+        }
+        if (secStatus !== 'blocked') {
+            document.getElementById('fileWarnDownloadBtn').disabled = false;
+        }
+
+        new bootstrap.Modal(document.getElementById('fileDownloadWarningModal')).show();
+    }
+
+    document.getElementById('fileWarnDownloadBtn').addEventListener('click', () => {
+        const url = pendingDownloadUrl;
+        pendingDownloadUrl = null;
+        const modalEl = document.getElementById('fileDownloadWarningModal');
+        const modalInst = bootstrap.Modal.getInstance(modalEl);
+        if (modalInst) modalInst.hide();
+        if (url && isSafeNavigationUrl(url)) {
+            window.open(url, '_blank', 'noopener,noreferrer');
+        }
+    });
+
+    function formatFileSize(bytes) {
+        const n = Number(bytes) || 0;
+        if (n <= 0) return 'ไม่ระบุขนาด';
+        if (n < 1024) return n + ' B';
+        if (n < 1024 * 1024) return (n / 1024).toFixed(1) + ' KB';
+        return (n / (1024 * 1024)).toFixed(2) + ' MB';
+    }
+
+    /* =========================================================================
+     *  Branded Loading Overlay Progress Controller (ข้อ 3)
+     * ========================================================================= */
+    function setLoaderProgress(percent, statusText, logoUrl) {
+        const clamped = Math.max(0, Math.min(100, Math.round(percent)));
+        const bar = document.getElementById('loaderProgressBar');
+        const pct = document.getElementById('loaderPercentText');
+        const txt = document.getElementById('loaderStatusText');
+        if (bar) {
+            const offset = LOADER_RING_CIRCUMFERENCE - (clamped / 100) * LOADER_RING_CIRCUMFERENCE;
+            bar.style.strokeDashoffset = offset;
+        }
+        if (pct) pct.textContent = clamped + '%';
+        if (txt && statusText) txt.textContent = statusText;
+        if (logoUrl && /^https?:\/\//i.test(logoUrl)) {
+            const img = document.getElementById('loaderLogoImg');
+            const fb = document.getElementById('loaderLogoFallback');
+            if (img && img.src !== logoUrl) {
+                img.src = logoUrl;
+                img.style.display = 'block';
+                if (fb) fb.style.display = 'none';
             }
+        }
+    }
 
-            if (data.fbLink) document.getElementById('scFacebookLink').href = data.fbLink;
-            if (data.igLink) document.getElementById('scInstagramLink').href = data.igLink;
+    function hideBrandedLoader() {
+        const el = document.getElementById('brandedLoadingOverlay');
+        if (!el || el.classList.contains('fade-out')) return;
+        el.classList.add('fade-out');
+        setTimeout(() => { el.style.display = 'none'; }, 480);
+    }
 
-            // นำข้อมูลที่ถูกคัดกรองเฉพาะปีการศึกษานั้นๆ มาใช้งาน
-            rawMembers = data.members || [];
-            rawActivities = data.activities || [];
-            rawAdvisors = data.advisors || []; 
-            rawAnnouncements = data.announcements || [];
-            
-            // อัปเดตเมนูตัวเลือกปี
-            currentYear = data.currentYear;
-            updateYearDropdown(data.availableYears, currentYear);
-            
-            setupLogos(data.schoolLogo, data.councilLogo);
-            renderBanners(data.banners);
-            renderAnnouncements(rawAnnouncements);
-            
-            // โหลดเสร็จสิ้นสลับไปแสดงเนื้อหาจริง
+    function showCacheStatusBanner(message, isOffline) {
+        const banner = document.getElementById('cacheStatusBanner');
+        const text = document.getElementById('cacheStatusText');
+        if (!banner || !text) return;
+        if (!message) {
+            banner.style.display = 'none';
+            return;
+        }
+        text.textContent = message;
+        banner.className = isOffline ? 'is-offline' : '';
+        banner.style.display = 'block';
+    }
+
+    function buildSkeletonCards() {
+        const row = document.getElementById('skeletonCardsRow');
+        if (!row) return;
+        let html = '';
+        for (let i = 0; i < 8; i++) {
+            html += `<div class="col">
+                <div class="skeleton-card">
+                    <div class="skeleton-photo shimmer"></div>
+                    <div class="skeleton-text-1 shimmer"></div>
+                    <div class="skeleton-text-2 shimmer"></div>
+                    <div class="skeleton-text-3 shimmer"></div>
+                </div>
+            </div>`;
+        }
+        row.innerHTML = html;
+    }
+
+    /* =========================================================================
+     *  Public Client-Side Cache (ข้อ 6 - เฉพาะข้อมูลสาธารณะเท่านั้น)
+     * ========================================================================= */
+    function getPublicCache(yearKey) {
+        try {
+            const raw = localStorage.getItem(CACHE_KEY_PREFIX + yearKey);
+            if (!raw) return null;
+            const parsed = JSON.parse(raw);
+            if (!parsed || !parsed.data || !parsed.cachedAt) return null;
+            if (Date.now() - parsed.cachedAt > CACHE_TTL_MS) {
+                localStorage.removeItem(CACHE_KEY_PREFIX + yearKey);
+                return null;
+            }
+            return parsed;
+        } catch (err) {
+            return null;
+        }
+    }
+
+    function savePublicCache(yearKey, dataObj) {
+        try {
+            // จัดเก็บเฉพาะฟิลด์สาธารณะที่จำเป็น
+            const safePayload = {
+                cachedAt: Date.now(),
+                dataVersion: dataObj.dataVersion || '',
+                data: {
+                    isClosed: !!dataObj.isClosed,
+                    members: dataObj.members || [],
+                    schoolLogo: dataObj.schoolLogo || '',
+                    councilLogo: dataObj.councilLogo || '',
+                    banners: dataObj.banners || [],
+                    activities: dataObj.activities || [],
+                    advisors: dataObj.advisors || [],
+                    announcements: dataObj.announcements || [],
+                    navItems: dataObj.navItems || [],
+                    fbLink: dataObj.fbLink || '',
+                    igLink: dataObj.igLink || '',
+                    availableYears: dataObj.availableYears || [],
+                    currentYear: dataObj.currentYear || '',
+                    dataVersion: dataObj.dataVersion || ''
+                }
+            };
+            pruneOldCaches(yearKey);
+            localStorage.setItem(CACHE_KEY_PREFIX + yearKey, JSON.stringify(safePayload));
+            if (yearKey === 'latest' && safePayload.data.currentYear) {
+                localStorage.setItem(CACHE_KEY_PREFIX + String(safePayload.data.currentYear), JSON.stringify(safePayload));
+            }
+        } catch (err) {
+            // กรณีพื้นที่เต็ม ล้างแคชเก่าแล้วลองอีกครั้ง
+            clearAllPublicCaches();
+        }
+    }
+
+    function pruneOldCaches(keepKey) {
+        try {
+            const entries = [];
+            for (let i = 0; i < localStorage.length; i++) {
+                const k = localStorage.key(i);
+                if (k && k.indexOf(CACHE_KEY_PREFIX) === 0 && k !== CACHE_KEY_PREFIX + keepKey && k !== CACHE_KEY_PREFIX + 'latest') {
+                    let ts = 0;
+                    try { ts = JSON.parse(localStorage.getItem(k)).cachedAt || 0; } catch (e) {}
+                    entries.push({ key: k, ts });
+                }
+            }
+            if (entries.length >= MAX_CACHED_YEARS) {
+                entries.sort((a, b) => a.ts - b.ts);
+                entries.slice(0, entries.length - MAX_CACHED_YEARS + 1).forEach(item => localStorage.removeItem(item.key));
+            }
+        } catch (err) {}
+    }
+
+    function clearAllPublicCaches() {
+        try {
+            const toRemove = [];
+            for (let i = 0; i < localStorage.length; i++) {
+                const k = localStorage.key(i);
+                if (k && k.indexOf(CACHE_KEY_PREFIX) === 0) toRemove.push(k);
+            }
+            toRemove.forEach(k => localStorage.removeItem(k));
+        } catch (err) {}
+    }
+
+    function formatCachedTimeThai(timestamp) {
+        try {
+            const d = new Date(timestamp);
+            const h = String(d.getHours()).padStart(2, '0');
+            const m = String(d.getMinutes()).padStart(2, '0');
+            return `${h}:${m} น.`;
+        } catch (err) {
+            return '';
+        }
+    }
+
+    /* =========================================================================
+     *  Bootstrapping & Data Loading (Cache-first + Version Check)
+     * ========================================================================= */
+    window.addEventListener('DOMContentLoaded', () => {
+        buildSkeletonCards();
+        setLoaderProgress(12, 'กำลังตรวจสอบข้อมูลที่บันทึกไว้...');
+    });
+
+    window.onload = () => {
+        loadWebsiteData('latest', false);
+    };
+
+    window.addEventListener('online', () => {
+        showCacheStatusBanner('กลับมาเชื่อมต่ออินเทอร์เน็ตแล้ว กำลังตรวจสอบข้อมูลล่าสุด...', false);
+        checkVersionAndRefreshInBackground(currentYear || 'latest');
+    });
+
+    window.addEventListener('offline', () => {
+        showCacheStatusBanner('ไม่มีการเชื่อมต่ออินเทอร์เน็ต กำลังแสดงข้อมูลที่บันทึกไว้ในอุปกรณ์', true);
+    });
+
+    function applyWebsiteData(data) {
+        const urlParams = new URLSearchParams(window.location.search);
+        const isAdminView = urlParams.get('view') === 'admin';
+
+        if (data.isClosed && !isAdminView) {
             document.getElementById('loadingSkeletonContainer').style.display = 'none';
-            document.getElementById('mainWebsiteContent').style.display = 'block';
-            
-            updateView();
+            document.getElementById('mainWebsiteContent').style.display = 'none';
+            document.getElementById('maintenanceScreen').style.display = 'flex';
+            setupLogos(data.schoolLogo, data.councilLogo);
+            setLoaderProgress(100, 'ระบบปิดปรับปรุงชั่วคราว', data.councilLogo || data.schoolLogo);
+            setTimeout(hideBrandedLoader, 250);
+            return;
+        }
 
-            if (isFirstLoad) {
-                isFirstLoad = false;
+        document.getElementById('maintenanceScreen').style.display = 'none';
+        if (data.fbLink && isSafeNavigationUrl(data.fbLink)) {
+            document.getElementById('scFacebookLink').href = data.fbLink;
+        }
+        if (data.igLink && isSafeNavigationUrl(data.igLink)) {
+            document.getElementById('scInstagramLink').href = data.igLink;
+        }
+
+        rawMembers = data.members || [];
+        rawActivities = data.activities || [];
+        rawAdvisors = data.advisors || [];
+        rawAnnouncements = data.announcements || [];
+        rawNavItems = data.navItems || [];
+
+        currentYear = data.currentYear;
+        updateYearDropdown(data.availableYears, currentYear);
+
+        setupLogos(data.schoolLogo, data.councilLogo);
+        renderBanners(data.banners);
+        renderAnnouncements(rawAnnouncements);
+        renderNavItemsMenu(rawNavItems);
+
+        document.getElementById('loadingSkeletonContainer').style.display = 'none';
+        document.getElementById('fetchErrorContainer').style.display = 'none';
+        document.getElementById('mainWebsiteContent').style.display = 'block';
+
+        updateView();
+
+        if (isFirstLoad) {
+            isFirstLoad = false;
+            setLoaderProgress(100, 'โหลดข้อมูลเสร็จสมบูรณ์', data.councilLogo || data.schoolLogo);
+            setTimeout(() => {
+                hideBrandedLoader();
                 const myWelcomeModal = new bootstrap.Modal(document.getElementById('welcomePopupModal'));
                 myWelcomeModal.show();
-            }
-        })
-        .catch(err => {
-            if (err.name === 'AbortError') return;
-            console.error('Error fetching data:', err);
-            // แสดงหน้าจอผิดพลาด
-            document.getElementById('loadingSkeletonContainer').style.display = 'none';
-            document.getElementById('fetchErrorContainer').style.display = 'block';
-        });
-}
-
-function updateYearDropdown(availableYears, activeYear) {
-    const selector = document.getElementById('yearSelector');
-    if (availableYears && availableYears.length > 0) {
-        selector.innerHTML = availableYears.map(y => `<option value="${y}" ${y == activeYear ? 'selected' : ''}>ปีการศึกษา ${y}</option>`).join('');
-    } else {
-        selector.innerHTML = `<option value="">ไม่มีข้อมูล</option>`;
+            }, 300);
+        } else {
+            hideBrandedLoader();
+        }
     }
-}
 
-function changeYearFilter() {
-    const selector = document.getElementById('yearSelector');
-    if (!selector.value) return;
-    document.getElementById('systemSearchInput').value = '';
-    loadWebsiteData(selector.value);
-}
+    function loadWebsiteData(yearToLoad, forceFresh) {
+        const yearKey = String(yearToLoad || 'latest');
+        if (fetchAbortController) fetchAbortController.abort();
+        fetchAbortController = new AbortController();
+        const signal = fetchAbortController.signal;
+
+        const cached = !forceFresh ? getPublicCache(yearKey) : null;
+
+        // 1. หากมี Cache ให้แสดงทันทีเพื่อความรวดเร็ว แล้วตรวจสอบเวอร์ชันเบื้องหลัง
+        if (cached) {
+            setLoaderProgress(60, 'กำลังโหลดข้อมูลจากแคช...', cached.data.councilLogo || cached.data.schoolLogo);
+            applyWebsiteData(cached.data);
+            if (!navigator.onLine) {
+                showCacheStatusBanner(`กำลังแสดงข้อมูลที่บันทึกไว้ในอุปกรณ์ (ออฟไลน์ • บันทึกเมื่อ ${formatCachedTimeThai(cached.cachedAt)})`, true);
+                return;
+            }
+            checkVersionAndRefreshInBackground(yearKey, cached.dataVersion);
+            return;
+        }
+
+        // 2. ไม่มี Cache หรือบังคับโหลดใหม่
+        if (!isFirstLoad) {
+            document.getElementById('loadingSkeletonContainer').style.display = 'block';
+            document.getElementById('mainWebsiteContent').style.display = 'none';
+        } else {
+            setLoaderProgress(35, 'กำลังเชื่อมต่อเซิร์ฟเวอร์สภานักเรียน...');
+        }
+        document.getElementById('fetchErrorContainer').style.display = 'none';
+        document.getElementById('maintenanceScreen').style.display = 'none';
+
+        const timeoutTimer = setTimeout(() => {
+            if (fetchAbortController) fetchAbortController.abort();
+        }, 25000);
+
+        fetch(`${GAS_API_URL}&year=${encodeURIComponent(yearKey)}`, { signal })
+            .then(response => {
+                if (!response.ok) throw new Error('HTTP ' + response.status);
+                if (isFirstLoad) setLoaderProgress(72, 'กำลังประมวลผลข้อมูล...');
+                return response.json();
+            })
+            .then(data => {
+                clearTimeout(timeoutTimer);
+                if (isFirstLoad) setLoaderProgress(90, 'กำลังจัดเรียงหน้าเว็บไซต์...', data.councilLogo || data.schoolLogo);
+                savePublicCache(yearKey, data);
+                showCacheStatusBanner('', false);
+                applyWebsiteData(data);
+            })
+            .catch(err => {
+                clearTimeout(timeoutTimer);
+                if (err.name === 'AbortError') return;
+                console.error('Error fetching data:', err);
+                hideBrandedLoader();
+                document.getElementById('loadingSkeletonContainer').style.display = 'none';
+                document.getElementById('fetchErrorDetailText').textContent = !navigator.onLine
+                    ? 'ไม่มีการเชื่อมต่ออินเทอร์เน็ต กรุณาตรวจสอบเครือข่ายแล้วลองใหม่อีกครั้ง'
+                    : 'ไม่สามารถดึงข้อมูลสำหรับปีการศึกษานี้ได้ หรือเซิร์ฟเวอร์ตอบสนองช้ากว่าปกติ';
+                document.getElementById('fetchErrorContainer').style.display = 'block';
+            });
+    }
+
+    function checkVersionAndRefreshInBackground(yearKey, currentCachedVersion) {
+        if (!navigator.onLine) return;
+        fetch(`${GAS_API_URL}&action=version`, { cache: 'no-store' })
+            .then(r => r.ok ? r.json() : null)
+            .then(ver => {
+                if (!ver) return;
+                if (ver.isClosed || (currentCachedVersion && String(ver.dataVersion) !== String(currentCachedVersion))) {
+                    // ข้อมูลฝั่งเซิร์ฟเวอร์เปลี่ยนแปลงแล้ว ดึงชุดใหม่มาอัปเดตให้ทันที
+                    fetch(`${GAS_API_URL}&year=${encodeURIComponent(yearKey)}`, { cache: 'no-store' })
+                        .then(r => r.ok ? r.json() : null)
+                        .then(freshData => {
+                            if (!freshData) return;
+                            savePublicCache(yearKey, freshData);
+                            showCacheStatusBanner('', false);
+                            applyWebsiteData(freshData);
+                        })
+                        .catch(() => {});
+                } else {
+                    showCacheStatusBanner('', false);
+                }
+            })
+            .catch(() => {});
+    }
+
+    function updateYearDropdown(availableYears, activeYear) {
+        const selector = document.getElementById('yearSelector');
+        if (availableYears && availableYears.length > 0) {
+            selector.innerHTML = availableYears.map(y => `<option value="${escapeHtml(y)}" ${y == activeYear ? 'selected' : ''}>ปีการศึกษา ${escapeHtml(y)}</option>`).join('');
+        } else {
+            selector.innerHTML = `<option value="">ไม่มีข้อมูล</option>`;
+        }
+    }
+
+    function changeYearFilter() {
+        const selector = document.getElementById('yearSelector');
+        if (!selector.value) return;
+        document.getElementById('systemSearchInput').value = '';
+        loadWebsiteData(selector.value, false);
+    }
 
     window.addEventListener('resize', () => {
-        if(document.getElementById('mainWebsiteContent').style.display === 'block') {
+        if (document.getElementById('mainWebsiteContent').style.display === 'block') {
             adjustLongNames();
         }
     });
 
     let lastScrollTop = 0;
-    const scrollThreshold = 50; 
+    const scrollThreshold = 50;
     window.addEventListener('scroll', () => {
         const scrollTopBtn = document.getElementById('scrollTopBtn');
         const navbar = document.querySelector('.navbar.sticky-top');
         let currentScroll = window.pageYOffset || document.documentElement.scrollTop;
 
-        if (currentScroll > 400) {
-            scrollTopBtn.classList.add('show');
-        } else {
-            scrollTopBtn.classList.remove('show');
-        }
+        if (currentScroll > 400) scrollTopBtn.classList.add('show');
+        else scrollTopBtn.classList.remove('show');
 
         if (navbar) {
             if (currentScroll > lastScrollTop && currentScroll > scrollThreshold) {
@@ -815,21 +1559,17 @@ function changeYearFilter() {
         window.scrollTo({ top: 0, behavior: 'smooth' });
     }
 
+    /* ปรับให้ Escape HTML ก่อนแปลง <<...#...>> เพื่อป้องกัน XSS */
     function parseCustomTokens(text) {
         if (text === null || text === undefined || text === '') return '';
-        let str = String(text).replace(/\u00a0/g, ' ');
-        str = str.replace(/<script[^>]*>([\s\S]*?)<\/script>/gi, '');
-        str = str.replace(/on\w+\s*=\s*["'][^"']*["']/gi, '');
-        str = str.replace(/on\w+\s*=\s*[^ >]+/gi, '');
-        
-        const regex = /<<([^>]+)>>/g;
+        let str = escapeHtml(String(text).replace(/\u00a0/g, ' '));
+        const regex = /&lt;&lt;([\s\S]*?)&gt;&gt;/g;
         str = str.replace(regex, function(match, innerContent) {
             const parts = innerContent.split('#');
             const processedParts = parts.map(part => `<span class="nobrk-token">${part}</span>`);
             return processedParts.join('<wbr>');
         });
-        
-        str = str.replace(/#/g, '').replace(/<</g, '').replace(/>>/g, '');
+        str = str.replace(/#/g, '').replace(/&lt;&lt;/g, '').replace(/&gt;&gt;/g, '');
         return str;
     }
 
@@ -838,140 +1578,224 @@ function changeYearFilter() {
         for (let i = 0; i < 6; i++) {
             const sparkle = document.createElement('div');
             sparkle.className = 'sparkle-element';
-            
             const moveX = (Math.random() - 0.5) * 40;
             const moveY = (Math.random() - 0.5) * 40;
             sparkle.style.setProperty('--mx', `${moveX}px`);
             sparkle.style.setProperty('--my', `${moveY}px`);
-            
             const posX = event.clientX - bounds.left + (Math.random() - 0.5) * 15;
             const posY = event.clientY - bounds.top + (Math.random() - 0.5) * 10;
-            
             sparkle.style.left = `${posX}px`;
             sparkle.style.top = `${posY}px`;
-            
             element.appendChild(sparkle);
             setTimeout(() => sparkle.remove(), 700);
         }
     }
 
     function setupLogos(s, c) {
-        if(s) { 
-            document.getElementById('schoolLogo').src = s; document.getElementById('schoolLogo').style.display='inline'; 
-            document.getElementById('maintenanceSchoolLogo').src = s; document.getElementById('maintenanceSchoolLogo').style.display='inline';
+        if (s && safeImageUrl(s)) {
+            document.getElementById('schoolLogo').src = s;
+            document.getElementById('schoolLogo').style.display = 'inline';
+            document.getElementById('maintenanceSchoolLogo').src = s;
+            document.getElementById('maintenanceSchoolLogo').style.display = 'inline';
         }
-        if(c) { 
-            document.getElementById('scLogo').src = c; document.getElementById('scLogo').style.display='inline'; 
-            document.getElementById('maintenanceScLogo').src = c; document.getElementById('maintenanceScLogo').style.display='inline';
+        if (c && safeImageUrl(c)) {
+            document.getElementById('scLogo').src = c;
+            document.getElementById('scLogo').style.display = 'inline';
+            document.getElementById('maintenanceScLogo').src = c;
+            document.getElementById('maintenanceScLogo').style.display = 'inline';
         }
     }
 
+    /* =========================================================================
+     *  ข้อ 7: Dynamic Navigation (NavItems) Multi-level Tree
+     * ========================================================================= */
+    function renderNavItemsMenu(items) {
+        const btn = document.getElementById('openNavItemsBtn');
+        const dot = document.getElementById('navItemsCountDot');
+        const container = document.getElementById('navItemsTreeContainer');
+
+        if (!items || items.length === 0) {
+            if (btn) btn.style.display = 'none';
+            if (container) container.innerHTML = '<div class="text-center text-muted py-4 small">ยังไม่มีข้อมูลเพิ่มเติม</div>';
+            return;
+        }
+
+        const byParent = {};
+        items.forEach(it => {
+            const p = String(it.ParentID || '').trim();
+            if (!byParent[p]) byParent[p] = [];
+            byParent[p].push(it);
+        });
+        Object.keys(byParent).forEach(k => byParent[k].sort((a, b) => (Number(a.SortOrder) || 999) - (Number(b.SortOrder) || 999)));
+
+        const topLevel = byParent[''] || [];
+        if (btn) btn.style.display = topLevel.length > 0 || items.length > 0 ? 'inline-flex' : 'none';
+        if (dot) dot.textContent = topLevel.length || items.length;
+
+        const visited = new Set();
+        const renderBranch = (nodeList) => {
+            return nodeList.map(item => {
+                if (visited.has(item.ID)) return '';
+                visited.add(item.ID);
+                const children = byParent[item.ID] || [];
+                const hasLink = item.LinkURL && isSafeNavigationUrl(item.LinkURL);
+                const hasFile = item.FileURL && isSafeNavigationUrl(item.FileURL);
+                const hasDesc = item.Description && String(item.Description).trim() !== '';
+                const updatedLabel = item.UpdatedAtThai ? `อัปเดตล่าสุด ${escapeHtml(item.UpdatedAtThai)}` : '';
+
+                const iconCls = children.length > 0
+                    ? 'fa-solid fa-folder text-primary'
+                    : (hasFile ? 'fa-solid fa-file-lines text-success' : (hasLink ? 'fa-solid fa-link text-primary' : 'fa-solid fa-circle-info text-secondary'));
+
+                let actionsHtml = '';
+                if (hasLink) {
+                    const ext = isExternalUrl(item.LinkURL);
+                    const safeUrlAttr = escapeHtml(item.LinkURL);
+                    const btnText = ext
+                        ? `<i class="fa-solid fa-arrow-up-right-from-square me-1"></i>เปิดลิงก์ (${escapeHtml(item.LinkDomain || extractDomainClient(item.LinkURL))})`
+                        : `<i class="fa-solid fa-link me-1"></i>เปิดลิงก์`;
+                    actionsHtml += `<a href="${safeUrlAttr}" target="${ext ? '_blank' : '_self'}" rel="noopener noreferrer" class="btn btn-outline-primary btn-sm" onclick="return interceptExternalLinkEvent(event, this.href)">${btnText}</a>`;
+                }
+                if (hasFile) {
+                    actionsHtml += `<button type="button" class="btn btn-outline-success btn-sm" onclick='openFileDownloadWarning(${JSON.stringify(item.ID)})'>
+                        <i class="fa-solid fa-download me-1"></i>${escapeHtml(item.FileName || 'ดาวน์โหลดเอกสาร')}
+                    </button>`;
+                }
+
+                return `
+                <div class="nav-tree-item">
+                    <button type="button" class="nav-tree-header" onclick="toggleNavTreeNode(this)">
+                        <span class="d-flex align-items-center gap-2">
+                            <i class="${iconCls}"></i>
+                            <span>${parseCustomTokens(item.Title)}</span>
+                        </span>
+                        <i class="fa-solid fa-chevron-down chevron-icon"></i>
+                    </button>
+                    <div class="nav-tree-body">
+                        ${hasDesc ? `<div class="nav-tree-desc">${parseCustomTokens(item.Description)}</div>` : ''}
+                        ${actionsHtml ? `<div class="nav-tree-actions">${actionsHtml}</div>` : ''}
+                        ${hasFile ? `<div class="small text-muted mt-1"><i class="fa-solid fa-shield-halved me-1 text-warning"></i>สถานะไฟล์: ${String(item.FileSecurityStatus).toLowerCase() === 'unscanned' ? 'ยังไม่ได้สแกนไวรัส' : escapeHtml(item.FileSecurityStatus)}</div>` : ''}
+                        ${updatedLabel ? `<div class="nav-tree-updated"><i class="fa-regular fa-clock me-1"></i>${updatedLabel}</div>` : ''}
+                        ${children.length > 0 ? `<div class="nav-tree-children">${renderBranch(children)}</div>` : ''}
+                    </div>
+                </div>`;
+            }).join('');
+        };
+
+        let html = renderBranch(topLevel);
+        // รองรับกรณีมีหัวข้อย่อยที่ไม่มีแม่
+        const orphans = items.filter(it => !visited.has(it.ID));
+        if (orphans.length > 0) html += renderBranch(orphans);
+        container.innerHTML = html || '<div class="text-center text-muted py-4 small">ยังไม่มีข้อมูลเพิ่มเติม</div>';
+    }
+
+    function toggleNavTreeNode(btn) {
+        btn.classList.toggle('expanded');
+        const body = btn.nextElementSibling;
+        if (body) body.classList.toggle('open');
+    }
+
+    /* =========================================================================
+     *  Banners & Announcements
+     * ========================================================================= */
     function renderBanners(b) {
         const container = document.getElementById('bannerItems');
         const indicatorsContainer = document.getElementById('bannerIndicators');
 
-        if(!b || b.length === 0) {
+        if (!b || b.length === 0) {
             b = [{ imageUrl: "https://via.placeholder.com/1200x375?text=Student+Council", linkUrl: "" }];
         }
-        
+
         let itemsHtml = '';
         let indicatorsHtml = '';
-        
+
         b.forEach((banner, i) => {
-            const hasLink = banner.linkUrl && banner.linkUrl.trim() !== "";
-            const imgHtml = `<img src="${banner.imageUrl}" class="d-block w-100 ratio-16-5" decoding="async">`;
-            
-            const ctaHtml = hasLink 
-                ? `<div class="banner-cta-badge"><i class="fa-solid fa-arrow-up-right-from-square me-1"></i> เปิดลิงก์</div>` 
+            const safeImg = safeImageUrl(banner.imageUrl, "https://via.placeholder.com/1200x375?text=Student+Council");
+            const hasLink = banner.linkUrl && isSafeNavigationUrl(banner.linkUrl);
+            const imgHtml = `<img src="${escapeHtml(safeImg)}" class="d-block w-100 ratio-16-5" decoding="async" alt="แบนเนอร์สภานักเรียน ${i + 1}">`;
+            const ctaHtml = hasLink
+                ? `<div class="banner-cta-badge"><i class="fa-solid fa-arrow-up-right-from-square me-1"></i> เปิดลิงก์</div>`
                 : '';
-            
+
             itemsHtml += `
-                <div class="carousel-item ${i===0?'active':''}" data-bs-interval="5000">
-                    ${hasLink ? `<a href="${banner.linkUrl}" target="_blank" class="banner-link">${imgHtml}${ctaHtml}</a>` : imgHtml}
+                <div class="carousel-item ${i === 0 ? 'active' : ''}" data-bs-interval="5000">
+                    ${hasLink ? `<a href="${escapeHtml(banner.linkUrl)}" target="_blank" rel="noopener noreferrer" class="banner-link" onclick="return interceptExternalLinkEvent(event, this.href)">${imgHtml}${ctaHtml}</a>` : imgHtml}
                 </div>
             `;
-            
-            indicatorsHtml += `
-                <button type="button" data-bs-target="#mainBanner" data-bs-slide-to="${i}" class="${i===0?'active':''}" aria-label="Slide ${i+1}"></button>
-            `;
+
+            if (b.length > 1) {
+                indicatorsHtml += `
+                    <button type="button" data-bs-target="#mainBanner" data-bs-slide-to="${i}" class="${i === 0 ? 'active' : ''}" aria-label="Slide ${i + 1}"></button>
+                `;
+            }
         });
-        
+
         container.innerHTML = itemsHtml;
-        if (indicatorsContainer) {
-            indicatorsContainer.innerHTML = indicatorsHtml;
-        }
-        
+        if (indicatorsContainer) indicatorsContainer.innerHTML = indicatorsHtml;
+
         const mainBannerEl = document.getElementById('mainBanner');
-        if(mainBannerEl) {
+        if (mainBannerEl) {
             new bootstrap.Carousel(mainBannerEl, { interval: 5000, ride: 'carousel', pause: 'hover' });
         }
     }
 
-    // ฟังก์ชันช่วยเรียงลำดับเวลา (แปลงสตริงเป็น Date)
     function parseDateStringForIndex(dateStr) {
         if (!dateStr) return new Date(0);
         const parts = String(dateStr).split('/');
         if (parts.length === 3) {
             let year = parseInt(parts[2], 10);
-            if (year > 2500) year -= 543;
+            if (year > 2400) year -= 543;
             return new Date(year, parseInt(parts[1], 10) - 1, parseInt(parts[0], 10));
         }
         return new Date(0);
     }
 
-    // --- ฟังก์ชันแสดงประกาศ / ข่าวสาร ---
     function renderAnnouncements(anns) {
         const section = document.getElementById('announcementSection');
         const grid = document.getElementById('announcementGrid');
-        
+
         if (!anns || anns.length === 0) {
             section.style.display = 'none';
             return;
         }
-        
-        // คัดกรองเฉพาะสถานะ Published ตามข้อกำหนด 2.2
+
         let published = anns.filter(a => a.Status === 'Published' || a.Status === 'เผยแพร่' || !a.Status);
-        
         if (published.length === 0) {
             section.style.display = 'none';
             return;
         }
 
-        // จัดเรียงลำดับ: ประกาศที่ปักหมุดไว้บนสุด + ประกาศใหม่ไปเก่า (อิงตามข้อกำหนด 3)
         published.sort((a, b) => {
             const pinA = String(a.Is_Pinned).toUpperCase() === 'TRUE';
             const pinB = String(b.Is_Pinned).toUpperCase() === 'TRUE';
             if (pinA !== pinB) return pinA ? -1 : 1;
-            
             const dateA = a.Date ? parseDateStringForIndex(a.Date) : new Date(0);
             const dateB = b.Date ? parseDateStringForIndex(b.Date) : new Date(0);
             return dateB - dateA;
         });
 
-        // จำข้อมูลที่เรียงแล้วไว้ใช้เปิดในหน้าต่าง Pop-up
         window.sortedAnnouncementsForModal = published;
-        
         section.style.display = 'block';
         grid.innerHTML = published.map((ann, idx) => {
             const title = ann.Title ? parseCustomTokens(ann.Title) : 'ไม่มีหัวข้อ';
-            const date = ann.Date || '';
+            const date = ann.Date ? escapeHtml(ann.Date) : '';
             const details = ann.Details ? parseCustomTokens(ann.Details) : '';
-            const img = ann.Image_URL || '';
+            const img = safeImageUrl(ann.Image_URL);
             const format = ann.Format || 'Image+Text';
-            const hasLink = ann.Link_URL && ann.Link_URL.trim() !== "";
+            const hasLink = ann.Link_URL && isSafeNavigationUrl(ann.Link_URL);
             const isPinned = String(ann.Is_Pinned).toUpperCase() === 'TRUE';
-            
-            const linkBadgeHtml = hasLink 
-                ? `<span class="badge" style="background:var(--pn-blue-soft); color:var(--pn-blue); border:1px solid var(--pn-line); font-size:0.7rem; margin-left:6px; vertical-align:middle;"><i class="fa-solid fa-link"></i></span>` 
+
+            const linkBadgeHtml = hasLink
+                ? `<span class="badge" style="background:var(--pn-blue-soft); color:var(--pn-blue); border:1px solid var(--pn-line); font-size:0.7rem; margin-left:6px; vertical-align:middle;"><i class="fa-solid fa-link"></i></span>`
                 : '';
-            
-            const pinBadgeHtml = isPinned 
-                ? `<div class="ann-pin-badge" title="ประกาศปักหมุดสำคัญ"><i class="fa-solid fa-thumbtack"></i></div>` 
+
+            const pinBadgeHtml = isPinned
+                ? `<div class="ann-pin-badge" title="ประกาศปักหมุดสำคัญ"><i class="fa-solid fa-thumbtack"></i></div>`
                 : '';
-            
+
             let imgHtml = '';
             if ((format === 'Image+Text' || format === 'Image') && img) {
-                imgHtml = `<img src="${img}" class="ann-img" alt="ภาพประกอบข่าว" loading="lazy">`;
+                imgHtml = `<img src="${escapeHtml(img)}" class="ann-img" alt="ภาพประกอบข่าว" loading="lazy" decoding="async">`;
             } else if (format === 'Image+Text' || format === 'Image') {
                 imgHtml = `<div class="ann-img d-flex align-items-center justify-content-center bg-light" style="color:var(--pn-silver);"><i class="fa-regular fa-image fa-3x"></i></div>`;
             }
@@ -1001,22 +1825,23 @@ function changeYearFilter() {
 
     function openAnnouncement(idx) {
         const ann = window.sortedAnnouncementsForModal[idx];
-        if(!ann) return;
+        if (!ann) return;
 
         document.getElementById('modalAnnTitle').innerHTML = ann.Title ? parseCustomTokens(ann.Title) : '-';
-        document.getElementById('modalAnnDate').innerHTML = ann.Date ? `<i class="fa-regular fa-calendar me-1"></i> ${ann.Date}` : '';
+        document.getElementById('modalAnnDate').innerHTML = ann.Date ? `<i class="fa-regular fa-calendar me-1"></i> ${escapeHtml(ann.Date)}` : '';
         document.getElementById('modalAnnDetails').innerHTML = ann.Details ? parseCustomTokens(ann.Details) : '';
 
         const imgEl = document.getElementById('modalAnnImage');
-        if ((ann.Format === 'Image+Text' || ann.Format === 'Image') && ann.Image_URL) {
-            imgEl.src = ann.Image_URL;
+        const safeImg = safeImageUrl(ann.Image_URL);
+        if ((ann.Format === 'Image+Text' || ann.Format === 'Image') && safeImg) {
+            imgEl.src = safeImg;
             imgEl.style.display = 'block';
         } else {
             imgEl.style.display = 'none';
             imgEl.src = '';
         }
 
-        if (ann.Link_URL && ann.Link_URL.trim() !== '') {
+        if (ann.Link_URL && isSafeNavigationUrl(ann.Link_URL)) {
             document.getElementById('modalAnnLinkBtn').href = ann.Link_URL;
             document.getElementById('modalAnnLinkWrap').style.display = 'block';
         } else {
@@ -1027,11 +1852,12 @@ function changeYearFilter() {
         new bootstrap.Modal(document.getElementById('announcementDetailModal')).show();
     }
 
+    /* =========================================================================
+     *  Search & Tabs
+     * ========================================================================= */
     function handleSearchInput() {
         clearTimeout(searchTimeout);
-        searchTimeout = setTimeout(() => {
-            updateView();
-        }, 300);
+        searchTimeout = setTimeout(() => { updateView(); }, 300);
     }
 
     function clearSearchInput() {
@@ -1060,13 +1886,12 @@ function changeYearFilter() {
     function updateView() {
         const searchKeyword = document.getElementById('systemSearchInput').value.trim().toLowerCase();
         const activeTab = document.querySelector('#pills-tab .active').id;
-        
-        // ข้อมูลได้รับการกรองตามปีการศึกษาจากฝั่งเซิร์ฟเวอร์เรียบร้อยแล้ว
+
         currentFilteredMembers = rawMembers;
         currentFilteredAdvisors = rawAdvisors;
-        const filteredActivities = rawActivities;
+        let filteredActivities = rawActivities;
 
-        if(searchKeyword !== "") {
+        if (searchKeyword !== "") {
             currentFilteredMembers = rawMembers.filter(m => {
                 const name = (m.Name || "").toLowerCase();
                 const nickname = (m.Nickname || "").toLowerCase();
@@ -1074,45 +1899,42 @@ function changeYearFilter() {
                 const posOperation = (m.Pos_Operation || "").toLowerCase();
                 const dept = (m.Department || "").toLowerCase();
                 const party = (m.Party || "").toLowerCase();
-                
-                return name.includes(searchKeyword) || 
-                       nickname.includes(searchKeyword) || 
-                       posElection.includes(searchKeyword) || 
-                       posOperation.includes(searchKeyword) || 
-                       dept.includes(searchKeyword) || 
-                       party.includes(searchKeyword);
+                return name.includes(searchKeyword) || nickname.includes(searchKeyword) ||
+                    posElection.includes(searchKeyword) || posOperation.includes(searchKeyword) ||
+                    dept.includes(searchKeyword) || party.includes(searchKeyword);
             });
 
             currentFilteredAdvisors = rawAdvisors.filter(a => {
                 const name = (a.Name || "").toLowerCase();
                 const nickname = (a.Nickname || "").toLowerCase();
                 const dept = (a.Department || "").toLowerCase();
-                
-                return name.includes(searchKeyword) || 
-                       nickname.includes(searchKeyword) || 
-                       dept.includes(searchKeyword);
+                return name.includes(searchKeyword) || nickname.includes(searchKeyword) || dept.includes(searchKeyword);
             });
-        } 
 
-        if(activeTab === 'pills-activity-tab') {
-            renderActivities(filteredActivities);
-        } else if(activeTab === 'pills-election-tab') {
-            renderElection(currentFilteredMembers);
-        } else if(activeTab === 'pills-operation-tab') {
-            renderOperation(currentFilteredMembers);
-        } else if(activeTab === 'pills-advisor-tab') {
-            renderAdvisors(currentFilteredAdvisors); 
+            filteredActivities = rawActivities.filter(act => {
+                const n = (act.Activity_Name || "").toLowerCase();
+                const d = (act.Details || "").toLowerCase();
+                return n.includes(searchKeyword) || d.includes(searchKeyword);
+            });
         }
-        
+
+        if (activeTab === 'pills-activity-tab') renderActivities(filteredActivities);
+        else if (activeTab === 'pills-election-tab') renderElection(currentFilteredMembers);
+        else if (activeTab === 'pills-operation-tab') renderOperation(currentFilteredMembers);
+        else if (activeTab === 'pills-advisor-tab') renderAdvisors(currentFilteredAdvisors);
+
         adjustLongNames();
     }
 
+    /* =========================================================================
+     *  ข้อ 5: Activities (เพิ่ม Pagination Dots + ป้ายแนะนำคลิกดูรายละเอียด)
+     * ========================================================================= */
     function renderActivities(activities) {
         const targetContainer = document.getElementById('activityRenderContainer');
         const section = document.getElementById('activitySection');
-        
+
         const publishedActivities = activities ? activities.filter(a => a.Status === 'Published' || a.Status === 'เผยแพร่' || !a.Status) : [];
-        
+
         if (publishedActivities.length === 0) {
             section.style.display = 'block';
             targetContainer.innerHTML = `
@@ -1123,68 +1945,127 @@ function changeYearFilter() {
                 </div>`;
             return;
         }
-        
+
         section.style.display = 'block';
-        
-        const sortedActivities = [...publishedActivities].sort((a, b) => {
+
+        sortedActivitiesForModal = [...publishedActivities].sort((a, b) => {
             const dateA = a.Activity_Date ? parseDateStringForIndex(a.Activity_Date) : new Date(0);
             const dateB = b.Activity_Date ? parseDateStringForIndex(b.Activity_Date) : new Date(0);
             return dateB - dateA;
         });
 
-        targetContainer.innerHTML = sortedActivities.map((act, idx) => {
-            const imageList = act.Photo_URLs ? act.Photo_URLs.split(',').map(img => img.trim()).filter(img => img !== "") : [];
-            if(imageList.length === 0) imageList.push("https://via.placeholder.com/1200x375?text=No+Image+Available");
-            
+        targetContainer.innerHTML = sortedActivitiesForModal.map((act, idx) => {
+            const imageList = act.Photo_URLs
+                ? act.Photo_URLs.split(',').map(img => safeImageUrl(img.trim())).filter(img => img !== "")
+                : [];
+            if (imageList.length === 0) imageList.push("https://via.placeholder.com/1200x375?text=No+Image+Available");
+
             const carouselId = `activityCarouselCtrl_${idx}`;
             const cleanTitle = act.Activity_Name ? parseCustomTokens(act.Activity_Name) : '';
-            const cleanDetails = act.Details ? parseCustomTokens(act.Details) : 'ไม่มีรายละเอียดเพิ่มเติม';
+            const dotsHtml = imageList.length > 1
+                ? `<div class="carousel-indicators activity-carousel-indicators">
+                    ${imageList.map((_, imgIdx) => `<button type="button" data-bs-target="#${carouselId}" data-bs-slide-to="${imgIdx}" class="${imgIdx === 0 ? 'active' : ''}" aria-label="ภาพที่ ${imgIdx + 1}" onclick="event.stopPropagation()"></button>`).join('')}
+                   </div>`
+                : '';
 
             return `
-                <div class="activity-wrapper" onclick="openActivityDetails('${encodeURIComponent(cleanTitle)}', '${encodeURIComponent(cleanDetails)}')">
-                    <div id="${carouselId}" class="carousel slide carousel-fade" data-bs-ride="carousel">
-                        <div class="carousel-inner">
-                            ${imageList.map((url, imgIdx) => `
-                                <div class="carousel-item ${imgIdx === 0 ? 'active' : ''}" data-bs-interval="7000">
-                                    <img src="${url}" class="ratio-16-5 d-block w-100" loading="lazy" decoding="async">
-                                </div>
-                            `).join('')}
+                <div class="activity-wrapper" onclick="openActivityDetails(${idx})">
+                    <div class="activity-carousel-wrap">
+                        <div class="activity-cta-hint">
+                            <i class="fa-solid fa-hand-pointer"></i>
+                            <span>คลิกเพื่อดูรายละเอียด</span>
+                        </div>
+                        <div id="${carouselId}" class="carousel slide carousel-fade" data-bs-ride="carousel">
+                            ${dotsHtml}
+                            <div class="carousel-inner">
+                                ${imageList.map((url, imgIdx) => `
+                                    <div class="carousel-item ${imgIdx === 0 ? 'active' : ''}" data-bs-interval="7000">
+                                        <img src="${escapeHtml(url)}" class="ratio-16-5 d-block w-100" loading="lazy" decoding="async" alt="${escapeHtml(act.Activity_Name || 'ภาพกิจกรรม')}">
+                                    </div>
+                                `).join('')}
+                            </div>
                         </div>
                     </div>
                     <div class="activity-footer-text">
                         <div class="activity-title-inside">${cleanTitle}</div>
+                        <div class="activity-footer-hint">
+                            <i class="fa-regular fa-images"></i>
+                            <span>${imageList.length > 1 ? `มีทั้งหมด ${imageList.length} ภาพ • ` : ''}อ่านรายละเอียดเพิ่มเติม</span>
+                        </div>
                     </div>
                 </div>
             `;
         }).join('');
 
-        sortedActivities.forEach((act, idx) => {
+        sortedActivitiesForModal.forEach((act, idx) => {
             const carouselEl = document.getElementById(`activityCarouselCtrl_${idx}`);
             if (carouselEl) {
-                new bootstrap.Carousel(carouselEl, { interval: 7000, ride: 'carousel' });
+                new bootstrap.Carousel(carouselEl, { interval: 7000, ride: 'carousel', pause: 'hover' });
             }
         });
     }
 
-    function openActivityDetails(encodedTitle, encodedDetails) {
-        document.getElementById('modalActivityTitle').innerHTML = decodeURIComponent(encodedTitle);
-        document.getElementById('modalActivityBody').innerHTML = decodeURIComponent(encodedDetails);
+    function openActivityDetails(idx) {
+        const act = sortedActivitiesForModal[idx];
+        if (!act) return;
+
+        document.getElementById('modalActivityTitle').innerHTML = act.Activity_Name ? parseCustomTokens(act.Activity_Name) : '-';
+        document.getElementById('modalActivityBody').innerHTML = act.Details ? parseCustomTokens(act.Details) : 'ไม่มีรายละเอียดเพิ่มเติม';
+
+        const wrap = document.getElementById('modalActivityCarouselWrap');
+        const imageList = act.Photo_URLs
+            ? act.Photo_URLs.split(',').map(img => safeImageUrl(img.trim())).filter(img => img !== "")
+            : [];
+
+        if (imageList.length > 0) {
+            const modalCarouselId = 'modalActivityCarouselInner';
+            wrap.style.display = 'block';
+            wrap.innerHTML = `
+                <div id="${modalCarouselId}" class="carousel slide" data-bs-ride="false" style="border-radius:var(--radius-sm); overflow:hidden; border:1px solid var(--pn-line);">
+                    ${imageList.length > 1 ? `
+                    <div class="carousel-indicators activity-carousel-indicators">
+                        ${imageList.map((_, i) => `<button type="button" data-bs-target="#${modalCarouselId}" data-bs-slide-to="${i}" class="${i === 0 ? 'active' : ''}"></button>`).join('')}
+                    </div>` : ''}
+                    <div class="carousel-inner">
+                        ${imageList.map((url, i) => `
+                            <div class="carousel-item ${i === 0 ? 'active' : ''}">
+                                <img src="${escapeHtml(url)}" class="d-block w-100" style="max-height:380px; object-fit:cover;" loading="lazy" decoding="async">
+                            </div>
+                        `).join('')}
+                    </div>
+                    ${imageList.length > 1 ? `
+                    <button class="carousel-control-prev" type="button" data-bs-target="#${modalCarouselId}" data-bs-slide="prev">
+                        <span class="carousel-control-prev-icon"></span>
+                    </button>
+                    <button class="carousel-control-next" type="button" data-bs-target="#${modalCarouselId}" data-bs-slide="next">
+                        <span class="carousel-control-next-icon"></span>
+                    </button>` : ''}
+                </div>`;
+        } else {
+            wrap.style.display = 'none';
+            wrap.innerHTML = '';
+        }
+
         new bootstrap.Modal(document.getElementById('activityDetailModal')).show();
     }
 
+    /* =========================================================================
+     *  Members & Advisors Cards & Modals (คงเดิม 100% + XSS Safe)
+     * ========================================================================= */
     function createCard(member, globalIndex) {
         const isOperation = document.querySelector('#pills-tab .active').id === 'pills-operation-tab';
         const position = isOperation ? (member.Pos_Operation || "") : (member.Pos_Election || "");
         const isLeader = position.includes("ประธาน") && !position.includes("รอง");
         const isSubLeader = position.includes("รองประธาน");
-        
+
         const parsedName = member.Name ? parseCustomTokens(member.Name) : '';
         const parsedPosition = parseCustomTokens(position);
         const parsedParty = member.Party ? parseCustomTokens(member.Party) : '-';
+        const photoUrl = safeImageUrl(member.Photo_URL, 'https://via.placeholder.com/300x400');
 
         let badgeHTML = '';
         let rankClass = '';
-        
+
         if (isLeader) {
             rankClass = 'is-rank-1';
             let leaderText = (isOperation && member.Department === 'บริหารสูงสุด') ? 'ประธาน' : (isOperation ? 'ประธานฝ่าย' : 'ประธาน');
@@ -1199,11 +2080,11 @@ function changeYearFilter() {
             <div class="col">
                 <div class="member-card ${rankClass}" onclick="showDetail(${globalIndex})">
                     <div class="photo-container">
-                        <img src="${member.Photo_URL || 'https://via.placeholder.com/300x400'}" loading="lazy" decoding="async">
+                        <img src="${escapeHtml(photoUrl)}" loading="lazy" decoding="async" alt="${escapeHtml(member.Name || '')}">
                         ${badgeHTML}
                     </div>
                     <div class="card-body">
-                        <div class="card-title target-name-adjust" data-fullname="${member.Name || ''}">${parsedName}</div>
+                        <div class="card-title target-name-adjust" data-fullname="${escapeHtml(member.Name || '')}">${parsedName}</div>
                         <div class="pos-badge">${parsedPosition}</div>
                         <div class="mt-2"><span class="badge rounded-pill bg-light text-dark border">พรรค ${parsedParty}</span></div>
                     </div>
@@ -1218,16 +2099,17 @@ function changeYearFilter() {
         const nicknameText = (advisor.Nickname && advisor.Nickname.trim() !== "" && advisor.Nickname.trim() !== "-")
             ? `ครู${parseCustomTokens(advisor.Nickname)}`
             : "-";
-        
+        const photoUrl = safeImageUrl(advisor.Photo_URL, 'https://via.placeholder.com/300x400');
+
         return `
             <div class="col">
                 <div class="member-card is-advisor" onclick="showAdvisorDetail(${globalIndex})">
                     <div class="photo-container">
-                        <img src="${advisor.Photo_URL || 'https://via.placeholder.com/300x400'}" loading="lazy" decoding="async">
+                        <img src="${escapeHtml(photoUrl)}" loading="lazy" decoding="async" alt="${escapeHtml(advisor.Name || '')}">
                         <div class="leader-badge badge-advisor"><i class="fa-solid fa-star me-1"></i>ที่ปรึกษา</div>
                     </div>
                     <div class="card-body">
-                        <div class="card-title target-name-adjust" data-fullname="${advisor.Name || ''}">${parsedName}</div>
+                        <div class="card-title target-name-adjust" data-fullname="${escapeHtml(advisor.Name || '')}">${parsedName}</div>
                         <div class="pos-badge text-muted">${parsedDept}</div>
                         <div class="mt-2"><span class="badge rounded-pill bg-light text-dark border">${nicknameText}</span></div>
                     </div>
@@ -1241,7 +2123,7 @@ function changeYearFilter() {
         nameElements.forEach(el => {
             const fullName = el.getAttribute('data-fullname') || '';
             el.style.whiteSpace = 'nowrap';
-            
+
             if (el.scrollWidth > el.clientWidth) {
                 if (fullName.includes('<<') || fullName.includes('#')) {
                     el.style.whiteSpace = 'normal';
@@ -1269,42 +2151,35 @@ function changeYearFilter() {
             grid.innerHTML = getNoDataTemplate();
             return;
         }
-        data.sort((a, b) => parseInt(a.Rank_Election || 99) - parseInt(b.Rank_Election || 99));
+        data.sort((a, b) => parseInt(a.Rank_Election || 99, 10) - parseInt(b.Rank_Election || 99, 10));
         grid.innerHTML = data.map((m, i) => createCard(m, i)).join('');
     }
 
     function renderOperation(data) {
         const container = document.getElementById('operationContainer');
         const depts = ['บริหารสูงสุด', 'นิติบัญญัติ', 'บริหาร', 'ตุลาการ'];
-        
         const deptIcons = {
-            'บริหารสูงสุด': 'fa-solid fa-users-gear',     
-            'นิติบัญญัติ': 'fa-solid fa-scale-balanced', 
-            'บริหาร': 'fa-solid fa-rectangle-list',    
-            'ตุลาการ': 'fa-solid fa-gavel'              
+            'บริหารสูงสุด': 'fa-solid fa-users-gear',
+            'นิติบัญญัติ': 'fa-solid fa-scale-balanced',
+            'บริหาร': 'fa-solid fa-rectangle-list',
+            'ตุลาการ': 'fa-solid fa-gavel'
         };
-        
-        data.sort((a, b) => parseInt(a.Rank_Operation || 99) - parseInt(b.Rank_Operation || 99));
-        
+
+        data.sort((a, b) => parseInt(a.Rank_Operation || 99, 10) - parseInt(b.Rank_Operation || 99, 10));
+
         let htmlContent = depts.map(dept => {
-            const matchItems = data.map((m, originalIdx) => ({m, originalIdx})).filter(item => item.m.Department === dept);
-            if(matchItems.length === 0) return '';
-            
+            const matchItems = data.map((m, originalIdx) => ({ m, originalIdx })).filter(item => item.m.Department === dept);
+            if (matchItems.length === 0) return '';
             const iconClass = deptIcons[dept] || 'fa-solid fa-shield-halved';
-            
             return `
-                <div class="dept-title"><i class="${iconClass} me-3"></i>ฝ่าย${dept}</div>
+                <div class="dept-title"><i class="${iconClass} me-3"></i>ฝ่าย${escapeHtml(dept)}</div>
                 <div class="row row-cols-2 row-cols-md-3 row-cols-lg-4 g-3 g-md-4">
                     ${matchItems.map(item => createCard(item.m, item.originalIdx)).join('')}
                 </div>
             `;
         }).join('');
 
-        if(htmlContent.trim() === "") {
-            container.innerHTML = getNoDataTemplate();
-        } else {
-            container.innerHTML = htmlContent;
-        }
+        container.innerHTML = htmlContent.trim() === "" ? getNoDataTemplate() : htmlContent;
     }
 
     function renderAdvisors(data) {
@@ -1313,41 +2188,42 @@ function changeYearFilter() {
             grid.innerHTML = getNoDataTemplate();
             return;
         }
-        data.sort((a, b) => parseInt(a.Rank_Advisor || 99) - parseInt(b.Rank_Advisor || 99));
+        data.sort((a, b) => parseInt(a.Rank_Advisor || 99, 10) - parseInt(b.Rank_Advisor || 99, 10));
         grid.innerHTML = data.map((adv, i) => createAdvisorCard(adv, i)).join('');
     }
 
     function showDetail(index) {
         const m = currentFilteredMembers[index];
-        if(!m) return;
-        
+        if (!m) return;
+
         const parsedName = m.Name ? parseCustomTokens(m.Name) : '';
         const content = document.getElementById('modalContent');
-        
+        const photoUrl = safeImageUrl(m.Photo_URL, 'https://via.placeholder.com/300x400');
+
         let eduStatusHTML = '';
         if (m.Education_Status && m.Education_Status.toString().trim() !== '' && m.Education_Status.toString().trim() !== '-') {
             let parsedEdu = parseCustomTokens(m.Education_Status);
             eduStatusHTML = `
                 <p class="mb-1 modal-edu-status-container">
-                    <strong>สถานะการศึกษา/การทำงาน:</strong> 
+                    <strong>สถานะการศึกษา/การทำงาน:</strong>
                     <span class="gold-highlight-text" onmousemove="triggerSparkleEffect(event, this)" onclick="triggerSparkleEffect(event, this)">
                         ${parsedEdu}
                     </span>
                 </p>`;
         }
-        
+
         let updatedAtHTML = '';
         if (m.Data_Updated_At && m.Data_Updated_At.toString().trim() !== '' && m.Data_Updated_At.toString().trim() !== '-') {
-            updatedAtHTML = `<p class="mb-1 text-muted" style="font-size: 0.85rem;"><i class="fa-solid fa-clock-rotate-left me-1"></i>อัปเดตข้อมูลเมื่อ: ${m.Data_Updated_At}</p>`;
+            updatedAtHTML = `<p class="mb-1 text-muted" style="font-size: 0.85rem;"><i class="fa-solid fa-clock-rotate-left me-1"></i>อัปเดตข้อมูลเมื่อ: ${escapeHtml(m.Data_Updated_At)}</p>`;
         }
 
         content.innerHTML = `
             <div class="row g-4">
                 <div class="col-md-5">
-                    <img src="${m.Photo_URL || 'https://via.placeholder.com/300x400'}" class="profile-img-modal shadow" decoding="async">
+                    <img src="${escapeHtml(photoUrl)}" class="profile-img-modal shadow" decoding="async" alt="${escapeHtml(m.Name || '')}">
                 </div>
                 <div class="col-md-7">
-                    <h2 class="fw-bold text-primary mb-1 modal-target-name-adjust" data-fullname="${m.Name || ''}" style="line-height: 1.4; width: 100%; overflow: hidden;">${parsedName}</h2>
+                    <h2 class="fw-bold text-primary mb-1 modal-target-name-adjust" data-fullname="${escapeHtml(m.Name || '')}" style="line-height: 1.4; width: 100%; overflow: hidden;">${parsedName}</h2>
                     <p class="text-muted mb-3 fs-5">ชื่อเล่น: <strong>${m.Nickname ? parseCustomTokens(m.Nickname) : '-'}</strong></p>
                     <hr>
                     <div class="mb-4">
@@ -1365,19 +2241,18 @@ function changeYearFilter() {
                 </div>
             </div>
         `;
-        
-        const myModal = new bootstrap.Modal(document.getElementById('profileModal'));
-        myModal.show();
-        
+
+        new bootstrap.Modal(document.getElementById('profileModal')).show();
         setTimeout(checkModalNameLayout, 50);
     }
 
     function showAdvisorDetail(index) {
         const a = currentFilteredAdvisors[index];
-        if(!a) return;
-        
+        if (!a) return;
+
         const parsedName = a.Name ? parseCustomTokens(a.Name) : '';
         const content = document.getElementById('modalContent');
+        const photoUrl = safeImageUrl(a.Photo_URL, 'https://via.placeholder.com/300x400');
         const nicknameText = (a.Nickname && a.Nickname.trim() !== "" && a.Nickname.trim() !== "-")
             ? `ครู${parseCustomTokens(a.Nickname)}`
             : "";
@@ -1385,15 +2260,15 @@ function changeYearFilter() {
         content.innerHTML = `
             <div class="row g-4">
                 <div class="col-md-5">
-                    <img src="${a.Photo_URL || 'https://via.placeholder.com/300x400'}" class="profile-img-modal shadow" decoding="async">
+                    <img src="${escapeHtml(photoUrl)}" class="profile-img-modal shadow" decoding="async" alt="${escapeHtml(a.Name || '')}">
                 </div>
                 <div class="col-md-7">
-                    <h2 class="fw-bold text-primary mb-1 modal-target-name-adjust" data-fullname="${a.Name || ''}" style="line-height: 1.4; width: 100%; overflow: hidden;">${parsedName}</h2>
+                    <h2 class="fw-bold text-primary mb-1 modal-target-name-adjust" data-fullname="${escapeHtml(a.Name || '')}" style="line-height: 1.4; width: 100%; overflow: hidden;">${parsedName}</h2>
                     ${nicknameText ? `<p class="text-muted mb-3 fs-5"><strong>${nicknameText}</strong></p>` : ''}
                     <hr>
                     <div class="mb-4">
                         <p class="mb-2 fs-6"><strong>กลุ่มสาระการเรียนรู้:</strong> กลุ่มสาระฯ ${a.Department ? parseCustomTokens(a.Department) : 'ไม่ระบุ'}</p>
-                        <p class="mb-2 fs-6"><strong>ประจำปีการศึกษา:</strong> พ.ศ. ${a.Academic_Year || '-'}</p>
+                        <p class="mb-2 fs-6"><strong>ประจำปีการศึกษา:</strong> พ.ศ. ${escapeHtml(a.Academic_Year || a.Year || '-')}</p>
                     </div>
                     <div class="contact-box" style="border-left: 5px solid var(--pn-blue);">
                         <h6 class="fw-bold text-dark"><i class="fa-solid fa-address-book me-2"></i>ช่องทางการติดต่อ</h6>
@@ -1402,20 +2277,18 @@ function changeYearFilter() {
                 </div>
             </div>
         `;
-        
-        const myModal = new bootstrap.Modal(document.getElementById('profileModal'));
-        myModal.show();
-        
+
+        new bootstrap.Modal(document.getElementById('profileModal')).show();
         setTimeout(checkModalNameLayout, 50);
     }
 
     function checkModalNameLayout() {
         const el = document.querySelector('.modal-target-name-adjust');
         if (!el) return;
-        
+
         const fullName = el.getAttribute('data-fullname') || '';
         el.style.whiteSpace = 'nowrap';
-        
+
         if (el.scrollWidth > el.clientWidth) {
             if (fullName.includes('<<') || fullName.includes('#')) {
                 el.style.whiteSpace = 'normal';
@@ -1423,7 +2296,7 @@ function changeYearFilter() {
             } else {
                 const parts = fullName.split(/\s+/);
                 if (parts.length > 1) {
-                    el.style.whiteSpace = 'normal'; 
+                    el.style.whiteSpace = 'normal';
                     el.innerHTML = `${parseCustomTokens(parts[0])}<br>${parseCustomTokens(parts.slice(1).join(' '))}`;
                 } else {
                     el.style.whiteSpace = 'normal';
