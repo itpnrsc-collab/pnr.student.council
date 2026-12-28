@@ -79,31 +79,53 @@
         .navbar-brand .mobile-title { letter-spacing: 0.2px; }
         .navbar-brand .opacity-75 { opacity: 0.65 !important; letter-spacing: 0.6px; }
 
-        /* Social & Dynamic Nav Box */
-        .nav-social-box { display: flex; gap: 8px; align-items: center; flex-wrap: wrap; }
+        /* Social Buttons (คงรูปทรง ขนาด สี ระยะห่างเดิม 100%) */
+        .nav-social-box { display: flex; gap: 8px; align-items: center; flex-wrap: nowrap; flex-shrink: 0; }
         .btn-social-mini {
             display: inline-flex; align-items: center; gap: 6px; padding: 7px 14px;
             border-radius: 50px; font-size: 0.85rem; font-weight: 500; color: white;
             text-decoration: none; transition: all 0.25s ease;
             background: rgba(255, 255, 255, 0.08); border: 1px solid rgba(255, 255, 255, 0.18);
-            cursor: pointer;
+            cursor: pointer; white-space: nowrap; flex-shrink: 0;
         }
         .btn-social-mini:hover { color: white; transform: translateY(-2px); box-shadow: 0 6px 16px rgba(0,0,0,0.25); }
         .btn-social-mini.fb-mini:hover { background: #1877F2; border-color: #1877F2; }
         .btn-social-mini.ig-mini:hover { background: linear-gradient(45deg, #f09433, #dc2743, #bc1888); border-color: #dc2743; }
-        .btn-social-mini.more-nav-btn {
-            background: rgba(173, 138, 85, 0.22);
-            border-color: rgba(255, 232, 179, 0.45);
+
+        /* ปุ่ม Hamburger Menu มุมขวาบน (เลื่อนตามตลอด ไม่กระทบปุ่ม Facebook / Instagram) */
+        .hamburger-menu-btn {
+            position: fixed;
+            top: 16px;
+            right: 16px;
+            z-index: 1040;
+            width: 44px;
+            height: 44px;
+            border-radius: 12px;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            background: rgba(12, 42, 77, 0.92);
+            color: #fff;
+            border: 1px solid rgba(255, 255, 255, 0.28);
+            box-shadow: 0 6px 18px rgba(7, 27, 52, 0.28);
+            backdrop-filter: blur(8px);
+            -webkit-backdrop-filter: blur(8px);
+            cursor: pointer;
+            transition: transform 0.2s ease, background-color 0.2s ease, box-shadow 0.2s ease;
+            padding: 0;
         }
-        .btn-social-mini.more-nav-btn:hover {
-            background: var(--pn-gold);
-            border-color: var(--pn-gold);
+        .hamburger-menu-btn:hover {
+            background: var(--pn-blue-deep);
+            color: #fff;
+            transform: translateY(-1px);
+            box-shadow: 0 8px 22px rgba(7, 27, 52, 0.36);
         }
-        .nav-count-dot {
-            display: inline-flex; align-items: center; justify-content: center;
-            min-width: 18px; height: 18px; padding: 0 5px;
-            border-radius: 50px; background: rgba(255,255,255,0.92); color: var(--pn-blue);
-            font-size: 0.7rem; font-weight: 700; line-height: 1;
+        .hamburger-menu-btn i {
+            font-size: 1.15rem;
+            line-height: 1;
+        }
+        body.has-nav-menu .navbar-container-custom {
+            padding-right: 68px;
         }
 
         /* ข้อ 3: Branded Loading Overlay */
@@ -385,10 +407,6 @@
         }
         .activity-footer-text { padding: 14px 20px; background: #ffffff; text-align: center; border-top: 1px solid var(--pn-line); }
         .activity-title-inside { font-size: 0.95rem; font-weight: 500; color: var(--pn-ink); line-height: 1.5; text-align: center; word-break: break-word; overflow-wrap: break-word; line-break: loose; }
-        .activity-footer-hint {
-            margin-top: 4px; font-size: 0.78rem; color: var(--pn-light-blue);
-            display: inline-flex; align-items: center; gap: 5px;
-        }
 
         /* Tabs Custom */
         .nav-pills {
@@ -486,9 +504,9 @@
 
         /* Security Warning Modals */
         .security-warning-icon {
-            width: 58px; height: 58px; border-radius: 50%;
+            width: 52px; height: 52px; border-radius: 50%;
             display: flex; align-items: center; justify-content: center;
-            margin: 0 auto 14px auto; font-size: 1.5rem;
+            margin: 0 auto 12px auto; font-size: 1.35rem;
         }
         .security-warning-icon.link-warn { background: #FFF4DC; color: #8A6416; }
         .security-warning-icon.file-warn { background: #E9F2FC; color: var(--pn-blue); }
@@ -496,11 +514,11 @@
             background: var(--pn-blue-soft);
             border: 1px solid var(--pn-line);
             border-radius: var(--radius-sm);
-            padding: 10px 14px;
+            padding: 12px 14px;
             word-break: break-all;
-            font-size: 0.88rem;
-            text-align: left;
-            margin: 12px 0;
+            font-size: 0.92rem;
+            text-align: center;
+            margin: 8px 0 0 0;
         }
 
         /* No Data Box */
@@ -658,6 +676,10 @@
             .welcome-popup-modal .modal-content { padding: 35px 15px; }
             .welcome-headline { font-size: 1.4rem; }
             .navbar-container-custom { flex-direction: column !important; align-items: center !important; gap: 10px; }
+            body.has-nav-menu .navbar-container-custom { padding-right: 0.75rem; }
+            body.has-nav-menu .navbar-brand { padding-right: 52px; padding-left: 52px; }
+            .hamburger-menu-btn { top: 12px; right: 12px; width: 40px; height: 40px; border-radius: 10px; }
+            .hamburger-menu-btn i { font-size: 1.05rem; }
             .navbar-brand { justify-content: center; text-align: center; }
             .nav-social-box { width: 100%; justify-content: center; margin-top: 2px; }
             .btn-social-mini { font-size: 0.78rem; padding: 5px 10px; }
@@ -743,6 +765,11 @@
     </div>
 </div>
 
+<!-- ปุ่ม Hamburger Menu มุมขวาบน (แสดงเมื่อมีหัวข้อข้อมูลเพิ่มเติม และเลื่อนตามตลอด) -->
+<button type="button" id="openNavItemsBtn" class="hamburger-menu-btn" style="display:none;" data-bs-toggle="offcanvas" data-bs-target="#navItemsOffcanvas" aria-controls="navItemsOffcanvas" aria-label="เปิดเมนูข้อมูลเพิ่มเติม">
+    <i class="fa-solid fa-bars"></i>
+</button>
+
 <nav class="navbar navbar-dark bg-pn sticky-top shadow py-2">
     <div class="container d-flex justify-content-between align-items-center navbar-container-custom">
         <a class="navbar-brand d-flex align-items-center" href="#">
@@ -756,11 +783,6 @@
             </div>
         </a>
         <div class="nav-social-box">
-            <!-- ข้อ 7: ปุ่มเปิดเมนูหัวข้อ/ข้อมูลเพิ่มเติม (แสดงเมื่อมีข้อมูลที่เผยแพร่) -->
-            <button type="button" id="openNavItemsBtn" class="btn-social-mini more-nav-btn" style="display:none;" data-bs-toggle="offcanvas" data-bs-target="#navItemsOffcanvas" aria-controls="navItemsOffcanvas">
-                <i class="fa-solid fa-bars-staggered"></i><span>ข้อมูลเพิ่มเติม</span>
-                <span class="nav-count-dot" id="navItemsCountDot">0</span>
-            </button>
             <a href="#" id="scFacebookLink" target="_blank" rel="noopener noreferrer" class="btn-social-mini fb-mini" onclick="return interceptExternalLinkEvent(event, this.href)">
                 <i class="fa-brands fa-facebook-f"></i><span>Facebook</span>
             </a>
@@ -786,8 +808,8 @@
 <div id="fetchErrorContainer" class="container mt-5 text-center" style="display:none;">
     <div class="no-data-box mx-auto" style="border-color: #f8d7da; background: #fff5f5;">
         <div class="no-data-icon-wrapper mb-3 text-danger" style="background: #f8d7da;"><i class="fa-solid fa-triangle-exclamation"></i></div>
-        <h4 class="text-danger fw-bold">เกิดข้อผิดพลาดในการโหลดข้อมูล</h4>
-        <p class="text-muted" id="fetchErrorDetailText">ไม่สามารถดึงข้อมูลสำหรับปีการศึกษานี้ได้ หรือขาดการเชื่อมต่ออินเทอร์เน็ต</p>
+        <h4 class="text-danger fw-bold">ไม่สามารถเชื่อมต่อระบบได้</h4>
+        <p class="text-muted" id="fetchErrorDetailText">กรุณาตรวจสอบอินเทอร์เน็ตแล้วลองใหม่อีกครั้ง</p>
         <button class="btn btn-pn mt-3 px-4 py-2" onclick="loadWebsiteData(currentYear || 'latest', true)"><i class="fa-solid fa-rotate-right me-2"></i>ลองใหม่อีกครั้ง</button>
     </div>
 </div>
@@ -893,71 +915,59 @@
 <div class="offcanvas offcanvas-end pn-offcanvas" tabindex="-1" id="navItemsOffcanvas" aria-labelledby="navItemsOffcanvasLabel">
     <div class="offcanvas-header">
         <h5 class="offcanvas-title fw-bold mb-0" id="navItemsOffcanvasLabel">
-            <i class="fa-solid fa-bars-staggered me-2"></i>ข้อมูลเพิ่มเติม
+            <i class="fa-solid fa-bars me-2"></i>ข้อมูลเพิ่มเติม
         </h5>
-        <button type="button" class="btn-close btn-close-white" data-bs-dismiss="offcanvas" aria-label="Close"></button>
+        <button type="button" class="btn-close btn-close-white" data-bs-dismiss="offcanvas" aria-label="ปิด"></button>
     </div>
     <div class="offcanvas-body">
         <div id="navItemsTreeContainer">
-            <div class="text-center text-muted py-4 small">ยังไม่มีข้อมูลเพิ่มเติม</div>
+            <div class="text-center text-muted py-4 small">ยังไม่มีข้อมูล</div>
         </div>
     </div>
 </div>
 
-<!-- ข้อ 7.5.2: หน้าต่างแจ้งเตือนก่อนออกจากเว็บไซต์ไปยังลิงก์ภายนอก -->
+<!-- หน้าต่างแจ้งเตือนก่อนเปิดลิงก์ภายนอก (กระชับ แสดงเฉพาะต้นทางและปลายทาง) -->
 <div class="modal fade" id="externalLinkWarningModal" tabindex="-1" aria-hidden="true">
     <div class="modal-dialog modal-dialog-centered">
         <div class="modal-content text-center">
             <div class="modal-header border-0">
-                <h5 class="modal-title fw-bold"><i class="fa-solid fa-shield-halved me-2"></i>แจ้งเตือนการเปิดลิงก์ภายนอก</h5>
-                <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal"></button>
+                <h5 class="modal-title fw-bold"><i class="fa-solid fa-arrow-up-right-from-square me-2"></i>เปิดลิงก์ภายนอก</h5>
+                <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal" aria-label="ปิด"></button>
             </div>
             <div class="modal-body p-4">
                 <div class="security-warning-icon link-warn"><i class="fa-solid fa-arrow-up-right-from-square"></i></div>
-                <p class="mb-2" style="color: var(--pn-ink); font-size: 0.95rem; line-height: 1.65;">
-                    คุณกำลังจะออกจากเว็บไซต์ทำเนียบคณะกรรมการสภานักเรียน โรงเรียนพระนารายณ์ ไปยังเว็บไซต์ภายนอก ซึ่งไม่ได้อยู่ภายใต้การดูแลของเรา โปรดตรวจสอบความน่าเชื่อถือของเว็บไซต์ก่อนดำเนินการต่อ
-                </p>
                 <div class="domain-highlight-box">
-                    <div class="small text-muted mb-1">โดเมนปลายทาง:</div>
-                    <div class="fw-bold" style="color: var(--pn-blue);" id="extWarnDomain">—</div>
-                    <div class="small text-muted mt-1" id="extWarnUrl">—</div>
+                    <div class="text-muted small mb-1">กำลังเปิดลิงก์จาก <strong id="extWarnSource" style="color: var(--pn-ink);">—</strong></div>
+                    <div>ไปยัง <strong style="color: var(--pn-blue);" id="extWarnDomain">—</strong></div>
                 </div>
             </div>
             <div class="modal-footer justify-content-center gap-2 border-0 pt-0 pb-4">
                 <button type="button" class="btn btn-outline-secondary px-4" data-bs-dismiss="modal">ยกเลิก</button>
-                <button type="button" class="btn btn-pn px-4" id="extWarnContinueBtn">
-                    <i class="fa-solid fa-arrow-up-right-from-square me-1"></i>ดำเนินการต่อ
-                </button>
+                <button type="button" class="btn btn-pn px-4" id="extWarnContinueBtn">เปิดลิงก์</button>
             </div>
         </div>
     </div>
 </div>
 
-<!-- ข้อ 7.5.4: หน้าต่างแจ้งเตือนก่อนดาวน์โหลดไฟล์แนบ -->
+<!-- หน้าต่างแจ้งเตือนก่อนดาวน์โหลดไฟล์แนบ (กระชับ ไม่มีข้อความสแกนไวรัส) -->
 <div class="modal fade" id="fileDownloadWarningModal" tabindex="-1" aria-hidden="true">
     <div class="modal-dialog modal-dialog-centered">
         <div class="modal-content text-center">
             <div class="modal-header border-0">
-                <h5 class="modal-title fw-bold"><i class="fa-solid fa-file-shield me-2"></i>แจ้งเตือนก่อนดาวน์โหลดไฟล์</h5>
-                <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal"></button>
+                <h5 class="modal-title fw-bold"><i class="fa-solid fa-download me-2"></i>ดาวน์โหลดไฟล์</h5>
+                <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal" aria-label="ปิด"></button>
             </div>
             <div class="modal-body p-4">
-                <div class="security-warning-icon file-warn"><i class="fa-solid fa-download"></i></div>
-                <p class="mb-2" style="color: var(--pn-ink); font-size: 0.95rem; line-height: 1.65;">
-                    คุณกำลังจะดาวน์โหลดไฟล์จากเว็บไซต์ โปรดตรวจสอบชื่อไฟล์ ประเภทไฟล์ และแหล่งที่มาก่อนเปิดใช้งาน เว็บไซต์ไม่สามารถรับประกันความปลอดภัยของไฟล์จากทุกแหล่งได้
-                </p>
+                <div class="security-warning-icon file-warn"><i class="fa-solid fa-file-arrow-down"></i></div>
                 <div class="domain-highlight-box">
-                    <div class="mb-1"><strong>ชื่อไฟล์:</strong> <span id="fileWarnName">—</span></div>
-                    <div class="mb-1"><strong>ประเภทไฟล์:</strong> <span id="fileWarnType">—</span></div>
-                    <div class="mb-1"><strong>ขนาดไฟล์:</strong> <span id="fileWarnSize">—</span></div>
-                    <div><strong>สถานะความปลอดภัย:</strong> <span id="fileWarnSecurityBadge" class="badge bg-warning text-dark">ยังไม่ได้สแกนไวรัส</span></div>
+                    <div class="mb-1">ดาวน์โหลดไฟล์ <strong id="fileWarnName" style="color: var(--pn-blue);">—</strong></div>
+                    <div>ประเภทไฟล์: <strong id="fileWarnType">—</strong></div>
+                    <div class="text-muted small mt-1" id="fileWarnSourceWrap" style="display:none;">จาก: <span id="fileWarnSource">—</span></div>
                 </div>
             </div>
             <div class="modal-footer justify-content-center gap-2 border-0 pt-0 pb-4">
                 <button type="button" class="btn btn-outline-secondary px-4" data-bs-dismiss="modal">ยกเลิก</button>
-                <button type="button" class="btn btn-pn px-4" id="fileWarnDownloadBtn">
-                    <i class="fa-solid fa-download me-1"></i>ดาวน์โหลด
-                </button>
+                <button type="button" class="btn btn-pn px-4" id="fileWarnDownloadBtn">ดาวน์โหลด</button>
             </div>
         </div>
     </div>
@@ -1108,6 +1118,22 @@
         }
     }
 
+    function getSourceDomainLabel() {
+        return window.location.hostname ? window.location.hostname : 'เว็บไซต์นี้';
+    }
+
+    function formatFileTypeLabel(mimeType, fileName) {
+        const mime = String(mimeType || '').toLowerCase();
+        if (mime === 'application/pdf') return 'PDF';
+        if (mime === 'image/jpeg') return 'JPG';
+        if (mime === 'image/png') return 'PNG';
+        if (mime === 'image/webp') return 'WebP';
+        const name = String(fileName || '');
+        const m = name.match(/\.([a-zA-Z0-9]+)$/);
+        if (m && m[1]) return m[1].toUpperCase();
+        return mime || 'ไม่ระบุ';
+    }
+
     function safeImageUrl(url, fallback) {
         const clean = String(url || '').trim();
         if (/^https?:\/\//i.test(clean)) return clean;
@@ -1133,8 +1159,8 @@
         const clean = String(url || '').trim();
         if (!isSafeNavigationUrl(clean)) return;
         pendingExternalUrl = clean;
+        document.getElementById('extWarnSource').textContent = getSourceDomainLabel();
         document.getElementById('extWarnDomain').textContent = extractDomainClient(clean);
-        document.getElementById('extWarnUrl').textContent = clean;
         new bootstrap.Modal(document.getElementById('externalLinkWarningModal')).show();
     }
 
@@ -1154,28 +1180,23 @@
         const item = rawNavItems.find(n => String(n.ID) === String(navItemId));
         if (!item || !item.FileURL || !isSafeNavigationUrl(item.FileURL)) return;
 
+        const secStatus = String(item.FileSecurityStatus || '').toLowerCase();
+        if (secStatus === 'blocked') return;
+
         pendingDownloadUrl = item.FileURL;
-        document.getElementById('fileWarnName').textContent = item.FileName || 'ไฟล์เอกสารแนบ';
-        document.getElementById('fileWarnType').textContent = item.FileMimeType || 'ไม่ระบุประเภท';
-        document.getElementById('fileWarnSize').textContent = formatFileSize(item.FileSize);
+        document.getElementById('fileWarnName').textContent = item.FileName || 'ไฟล์แนบ';
+        document.getElementById('fileWarnType').textContent = formatFileTypeLabel(item.FileMimeType, item.FileName);
 
-        const badge = document.getElementById('fileWarnSecurityBadge');
-        const secStatus = String(item.FileSecurityStatus || 'Unscanned').toLowerCase();
-        if (secStatus === 'unscanned') {
-            badge.className = 'badge bg-warning text-dark';
-            badge.textContent = 'ยังไม่ได้สแกนไวรัส';
-        } else if (secStatus === 'blocked') {
-            badge.className = 'badge bg-danger';
-            badge.textContent = 'ถูกระงับเพื่อความปลอดภัย';
-            document.getElementById('fileWarnDownloadBtn').disabled = true;
+        const sourceWrap = document.getElementById('fileWarnSourceWrap');
+        const sourceEl = document.getElementById('fileWarnSource');
+        if (isExternalUrl(item.FileURL)) {
+            sourceEl.textContent = extractDomainClient(item.FileURL);
+            sourceWrap.style.display = 'block';
         } else {
-            badge.className = 'badge bg-secondary';
-            badge.textContent = item.FileSecurityStatus || 'ไม่ทราบสถานะ';
-        }
-        if (secStatus !== 'blocked') {
-            document.getElementById('fileWarnDownloadBtn').disabled = false;
+            sourceWrap.style.display = 'none';
         }
 
+        document.getElementById('fileWarnDownloadBtn').disabled = false;
         new bootstrap.Modal(document.getElementById('fileDownloadWarningModal')).show();
     }
 
@@ -1189,14 +1210,6 @@
             window.open(url, '_blank', 'noopener,noreferrer');
         }
     });
-
-    function formatFileSize(bytes) {
-        const n = Number(bytes) || 0;
-        if (n <= 0) return 'ไม่ระบุขนาด';
-        if (n < 1024) return n + ' B';
-        if (n < 1024 * 1024) return (n / 1024).toFixed(1) + ' KB';
-        return (n / (1024 * 1024)).toFixed(2) + ' MB';
-    }
 
     /* =========================================================================
      *  Branded Loading Overlay Progress Controller (ข้อ 3)
@@ -1366,12 +1379,12 @@
     };
 
     window.addEventListener('online', () => {
-        showCacheStatusBanner('กลับมาเชื่อมต่ออินเทอร์เน็ตแล้ว กำลังตรวจสอบข้อมูลล่าสุด...', false);
+        showCacheStatusBanner('กลับมาเชื่อมต่อแล้ว กำลังอัปเดตข้อมูล...', false);
         checkVersionAndRefreshInBackground(currentYear || 'latest');
     });
 
     window.addEventListener('offline', () => {
-        showCacheStatusBanner('ไม่มีการเชื่อมต่ออินเทอร์เน็ต กำลังแสดงข้อมูลที่บันทึกไว้ในอุปกรณ์', true);
+        showCacheStatusBanner('ออฟไลน์: แสดงข้อมูลที่บันทึกไว้', true);
     });
 
     function applyWebsiteData(data) {
@@ -1442,7 +1455,7 @@
             setLoaderProgress(60, 'กำลังโหลดข้อมูลจากแคช...', cached.data.councilLogo || cached.data.schoolLogo);
             applyWebsiteData(cached.data);
             if (!navigator.onLine) {
-                showCacheStatusBanner(`กำลังแสดงข้อมูลที่บันทึกไว้ในอุปกรณ์ (ออฟไลน์ • บันทึกเมื่อ ${formatCachedTimeThai(cached.cachedAt)})`, true);
+                showCacheStatusBanner(`ออฟไลน์: แสดงข้อมูลเมื่อ ${formatCachedTimeThai(cached.cachedAt)}`, true);
                 return;
             }
             checkVersionAndRefreshInBackground(yearKey, cached.dataVersion);
@@ -1483,8 +1496,8 @@
                 hideBrandedLoader();
                 document.getElementById('loadingSkeletonContainer').style.display = 'none';
                 document.getElementById('fetchErrorDetailText').textContent = !navigator.onLine
-                    ? 'ไม่มีการเชื่อมต่ออินเทอร์เน็ต กรุณาตรวจสอบเครือข่ายแล้วลองใหม่อีกครั้ง'
-                    : 'ไม่สามารถดึงข้อมูลสำหรับปีการศึกษานี้ได้ หรือเซิร์ฟเวอร์ตอบสนองช้ากว่าปกติ';
+                    ? 'ไม่มีการเชื่อมต่ออินเทอร์เน็ต กรุณาลองใหม่อีกครั้ง'
+                    : 'ไม่สามารถเชื่อมต่อระบบได้ กรุณาลองใหม่อีกครั้ง';
                 document.getElementById('fetchErrorContainer').style.display = 'block';
             });
     }
@@ -1611,12 +1624,12 @@
      * ========================================================================= */
     function renderNavItemsMenu(items) {
         const btn = document.getElementById('openNavItemsBtn');
-        const dot = document.getElementById('navItemsCountDot');
         const container = document.getElementById('navItemsTreeContainer');
 
         if (!items || items.length === 0) {
             if (btn) btn.style.display = 'none';
-            if (container) container.innerHTML = '<div class="text-center text-muted py-4 small">ยังไม่มีข้อมูลเพิ่มเติม</div>';
+            document.body.classList.remove('has-nav-menu');
+            if (container) container.innerHTML = '<div class="text-center text-muted py-4 small">ยังไม่มีข้อมูล</div>';
             return;
         }
 
@@ -1629,8 +1642,9 @@
         Object.keys(byParent).forEach(k => byParent[k].sort((a, b) => (Number(a.SortOrder) || 999) - (Number(b.SortOrder) || 999)));
 
         const topLevel = byParent[''] || [];
-        if (btn) btn.style.display = topLevel.length > 0 || items.length > 0 ? 'inline-flex' : 'none';
-        if (dot) dot.textContent = topLevel.length || items.length;
+        const shouldShowBtn = topLevel.length > 0 || items.length > 0;
+        if (btn) btn.style.display = shouldShowBtn ? 'inline-flex' : 'none';
+        document.body.classList.toggle('has-nav-menu', shouldShowBtn);
 
         const visited = new Set();
         const renderBranch = (nodeList) => {
@@ -1641,7 +1655,7 @@
                 const hasLink = item.LinkURL && isSafeNavigationUrl(item.LinkURL);
                 const hasFile = item.FileURL && isSafeNavigationUrl(item.FileURL);
                 const hasDesc = item.Description && String(item.Description).trim() !== '';
-                const updatedLabel = item.UpdatedAtThai ? `อัปเดตล่าสุด ${escapeHtml(item.UpdatedAtThai)}` : '';
+                const updatedLabel = item.UpdatedAtThai ? `อัปเดต ${escapeHtml(item.UpdatedAtThai)}` : '';
 
                 const iconCls = children.length > 0
                     ? 'fa-solid fa-folder text-primary'
@@ -1652,13 +1666,13 @@
                     const ext = isExternalUrl(item.LinkURL);
                     const safeUrlAttr = escapeHtml(item.LinkURL);
                     const btnText = ext
-                        ? `<i class="fa-solid fa-arrow-up-right-from-square me-1"></i>เปิดลิงก์ (${escapeHtml(item.LinkDomain || extractDomainClient(item.LinkURL))})`
+                        ? `<i class="fa-solid fa-arrow-up-right-from-square me-1"></i>เปิดลิงก์`
                         : `<i class="fa-solid fa-link me-1"></i>เปิดลิงก์`;
                     actionsHtml += `<a href="${safeUrlAttr}" target="${ext ? '_blank' : '_self'}" rel="noopener noreferrer" class="btn btn-outline-primary btn-sm" onclick="return interceptExternalLinkEvent(event, this.href)">${btnText}</a>`;
                 }
                 if (hasFile) {
                     actionsHtml += `<button type="button" class="btn btn-outline-success btn-sm" onclick='openFileDownloadWarning(${JSON.stringify(item.ID)})'>
-                        <i class="fa-solid fa-download me-1"></i>${escapeHtml(item.FileName || 'ดาวน์โหลดเอกสาร')}
+                        <i class="fa-solid fa-download me-1"></i>${escapeHtml(item.FileName || 'ดาวน์โหลด')}
                     </button>`;
                 }
 
@@ -1674,7 +1688,6 @@
                     <div class="nav-tree-body">
                         ${hasDesc ? `<div class="nav-tree-desc">${parseCustomTokens(item.Description)}</div>` : ''}
                         ${actionsHtml ? `<div class="nav-tree-actions">${actionsHtml}</div>` : ''}
-                        ${hasFile ? `<div class="small text-muted mt-1"><i class="fa-solid fa-shield-halved me-1 text-warning"></i>สถานะไฟล์: ${String(item.FileSecurityStatus).toLowerCase() === 'unscanned' ? 'ยังไม่ได้สแกนไวรัส' : escapeHtml(item.FileSecurityStatus)}</div>` : ''}
                         ${updatedLabel ? `<div class="nav-tree-updated"><i class="fa-regular fa-clock me-1"></i>${updatedLabel}</div>` : ''}
                         ${children.length > 0 ? `<div class="nav-tree-children">${renderBranch(children)}</div>` : ''}
                     </div>
@@ -1686,7 +1699,7 @@
         // รองรับกรณีมีหัวข้อย่อยที่ไม่มีแม่
         const orphans = items.filter(it => !visited.has(it.ID));
         if (orphans.length > 0) html += renderBranch(orphans);
-        container.innerHTML = html || '<div class="text-center text-muted py-4 small">ยังไม่มีข้อมูลเพิ่มเติม</div>';
+        container.innerHTML = html || '<div class="text-center text-muted py-4 small">ยังไม่มีข้อมูล</div>';
     }
 
     function toggleNavTreeNode(btn) {
@@ -1927,7 +1940,7 @@
     }
 
     /* =========================================================================
-     *  ข้อ 5: Activities (เพิ่ม Pagination Dots + ป้ายแนะนำคลิกดูรายละเอียด)
+     *  ข้อ 5: Activities (คง Pagination Dots + แกลเลอรี, ลบจำนวนภาพและข้อความอ่านเพิ่มเติม)
      * ========================================================================= */
     function renderActivities(activities) {
         const targetContainer = document.getElementById('activityRenderContainer');
@@ -1988,10 +2001,6 @@
                     </div>
                     <div class="activity-footer-text">
                         <div class="activity-title-inside">${cleanTitle}</div>
-                        <div class="activity-footer-hint">
-                            <i class="fa-regular fa-images"></i>
-                            <span>${imageList.length > 1 ? `มีทั้งหมด ${imageList.length} ภาพ • ` : ''}อ่านรายละเอียดเพิ่มเติม</span>
-                        </div>
                     </div>
                 </div>
             `;
@@ -2311,4 +2320,3 @@
 </script>
 </body>
 </html>
-
